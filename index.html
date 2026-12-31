@@ -69,6 +69,27 @@ details{border-bottom:1px solid var(--edge);margin-top:5px}summary{cursor:pointe
 .topline h2 span{display:inline-block;margin-right:.18em}.topline h2 span:not(:last-child)::after{content:" ·";opacity:.66}.rankPanel,.evidencePanel{scroll-margin:12px}.evidence>div b{color:var(--accent)}.quiz .pick[aria-pressed=false]:hover{background:white;border-color:var(--accent)}
 @media(max-width:520px){.topline+.actions button{font-size:.86rem;padding:10px 12px}.topline+.actions .ic{display:none}}
 
+.moves{display:flex;gap:7px;flex-wrap:wrap;margin-block:10px}
+.moves span{padding:5px 10px;font-size:.9rem;color:var(--accent);background:#ffffffb5;border-radius:7px;font-weight:650}
+.shift{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto auto;gap:9px;margin-top:6px}
+.shift span,.baseRank{color:var(--mut);font-size:.86rem}
+.shift strong{color:var(--accent)}
+.vote{border-left:2px solid var(--edge);padding-left:10px;margin:12px 0}
+.evidence .vote p{font-size:.88rem}
+.rankPanel .reranked{display:grid;grid-template-columns:66px 4px minmax(0,1fr) 70px 62px;gap:8px}
+.rankPanel .reranked small{color:var(--accent);font-weight:750}
+.cols{font-size:.83rem;color:var(--mut);padding:7px 0;border-bottom:1px solid var(--edge);font-weight:600;text-align:right;break-after:avoid}
+.cols b{text-align:left}
+.rankPanel .reranked .baseRank{font-weight:500}
+.rankPanel .ranks:has(.reranked){column-count:1}
+@media(min-width:900px){.rankPanel .ranks:has(.reranked){column-count:2;column-fill:balance}.rankPanel .secondCols{break-before:column}}
+@media(max-width:520px){.rankPanel .reranked{grid-template-columns:52px 3px minmax(0,1fr) 56px 53px;gap:5px}.rankPanel .reranked>span,.rankPanel .reranked>small,.cols{font-size:.78rem}.rankPanel .reranked strong{font-size:.91rem}.topline+.actions button{padding-inline:10px}.shift{gap:6px;font-size:.93rem}.shift span{font-size:.82rem}}
+@media(max-width:370px){.rankPanel .reranked{grid-template-columns:46px 3px minmax(0,1fr) 48px 43px;gap:4px}.rankPanel .reranked>span,.rankPanel .reranked>small,.cols{font-size:.73rem}.rankPanel .reranked strong{font-size:.84rem}}
+@media print{.rankPanel .ranks:has(.reranked){column-count:2}.rankPanel .reranked{grid-template-columns:48px 3px 1fr 57px 45px;gap:4px}.cols,.rankPanel .reranked span{font-size:8pt}.shift{margin-top:3px;font-size:10pt}.vote{break-inside:avoid}.evidence{break-inside:avoid}.rankPanel .secondCols{break-before:column}}
+
+@media screen and (max-width:899px){.rankPanel .secondCols{display:none}}
+@media(max-width:370px){.rankPanel .cols>span{font-size:.68rem}}
+
 </style>
 </head><body><header></header><div id="warning" role="alert"></div><main tabindex="-1"><noscript>자바스크립트를 켜고 파일을 브라우저로 열어 주세요.</noscript></main>
 <dialog aria-labelledby="dt"></dialog><div role="status" id="toast"></div><input id="files" type="file" accept=".json" hidden>
@@ -297,6 +318,143 @@ function screen(name,content,top=true){
 
 pairs.S=[{"s":0,"l":31,"r":13,"txt":["함께할 사람의 취향을 살펴 활동을 고른다","매주 어느 요일에 몇 시간씩 할지 정해 둔다","학생별 관심사에 맞춰 도입 질문을 고른다","차시별 준비물을 수업 순서대로 정리한다"],"stem":["누군가와 함께 새 취미를 시작할 때","새 단원을 준비할 때"]},{"s":8,"l":25,"r":30,"txt":["당일 기분에 따라 쓸 자유 시간을 남겨 둔다","일행 누구나 함께 즐길 수 있는 코스를 고른다","당일 학생 반응에 맞춰 바꿀 여지를 남긴다","구경만 하던 학생도 참여할 자리를 마련한다"]},{"s":4,"l":18,"r":17,"txt":["모임에서 미뤄 온 쟁점에 내 입장을 써 보낸다","평소 생각만 하던 일을 바로 시작해 본다","결정을 기다리는 동료에게 내 입장을 밝힌다","새로 떠오른 수업 활동을 바로 시험해 본다"],"stem":["혼자 쓸 시간이 잠깐 생길 때","수업 사이에 잠깐 여유가 생길 때"]},{"s":5,"l":8,"r":27,"txt":["가 보고 싶던 곳을 한 곳씩 방문하며 표시한다","동행이 처음 해낸 일을 구체적으로 칭찬한다","첫날 계획한 활동을 하나씩 마치며 표시한다","처음보다 나아진 점을 학생에게 짚어 준다"],"stem":["친구와 함께 낯선 곳을 여행할 때","새 학급의 첫 주를 보낼 때"]},{"s":0,"l":7,"r":4,"txt":["비슷한 일을 예전에 어떻게 시작했는지 돌아본다","이 일을 하고 싶은 이유를 곰곰이 생각한다","지난해 이 단원을 가르친 기록을 읽어 본다","단원의 핵심 질문을 혼자 깊이 생각해 본다"]},{"s":2,"l":12,"r":6,"txt":["대신 고른 일정에 어떤 변수가 있을지 살핀다","원래 계획이 틀어진 직접적인 원인을 찾는다","다른 활동으로 바꾸면 생길 어려움을 가늠한다","학생들이 막힌 이유를 풀이 과정에서 찾는다"]},{"s":3,"l":20,"r":26,"txt":["앞서가는 상대와의 격차를 함께 짚어 본다","함께 준비하는 사람들이 주고받는 영향을 살핀다","지난 우승 기록을 넘으려면 얼마나 남았는지 본다","대회 준비와 학급 생활이 어떻게 얽혔는지 살핀다"],"stem":["친구가 대회 준비로 고민할 때","학생이 대회 준비로 고민할 때"]},{"s":6,"l":14,"r":15,"txt":["처음에 함께 정한 목적에 맞춰 선택지를 줄인다","이미 맡기로 한 일은 끝까지 하겠다고 말한다","수업 목표에 비춰 꼭 필요한 활동만 추린다","학생과 한 약속을 어떻게 지킬지 말한다"]},{"s":7,"l":22,"r":5,"txt":["미뤄 둔 일에 대해 내 판단을 믿고 결론을 낸다","오늘 시작한 일이 몇 달 뒤 어떨지 그려 본다","다음 시간에 뭘 할지 내 판단을 믿고 정한다","학생들이 훗날 스스로 해낼 일을 그려 본다"]},{"s":9,"l":3,"r":23,"txt":["이번 달에 새로 익힌 기술을 다시 해 본다","내가 한 일 중 주변에 큰 영향을 준 일을 꼽는다","이번 학기에 익힌 수업 방법을 되짚어 본다","내 수업이 다른 반에도 영향을 준 사례를 꼽는다"]},{"s":5,"l":7,"r":11,"txt":["오래된 건물에 얽힌 동네 이야기를 찾아본다","모두가 같은 순서에 따라 입장하는지 살핀다","작년 학급에서 어떤 규칙을 썼는지 묻는다","학급 역할을 돌아가며 맡을 기준을 정한다"]},{"s":1,"l":6,"r":33,"txt":["친구가 들려준 일의 원인을 함께 짚어 본다","오랜 친구와 그간 못 나눈 속얘기를 한다","제안을 뒷받침하는 자료를 살펴본다","오래 호흡을 맞춘 동료에게 속내를 털어놓는다"]},{"s":2,"l":14,"r":4,"txt":["바뀐 일정에서도 오늘 꼭 해낼 일 하나를 고른다","잠시 혼자 이 계획을 세운 의미를 곱씹어 본다","활동을 줄여도 꼭 다룰 핵심 개념 하나를 고른다","잠시 멈춰 방금 던진 질문의 의미를 곱씹어 본다"]},{"s":6,"l":22,"r":20,"txt":["내 판단을 믿고 마음이 기우는 쪽을 선택한다","각자 고른 방식으로 시간을 겨뤄 보자고 한다","평소 수업 경험에 비춰 내 판단대로 결정한다","두 방법으로 직접 기록을 겨뤄 보자고 한다"],"stem":["어느 방법이 더 빠른지 의견이 갈릴 때","연습 방법을 두고 동료와 의견이 갈릴 때"]},{"s":5,"l":28,"r":31,"txt":["함께 온 사람의 표정에서 긴장을 살핀다","동행의 취향에 맞을 만한 곳을 눈여겨본다","학생들의 말투에서 첫날의 긴장을 살핀다","학생마다 어떤 활동을 편하게 느끼는지 묻는다"],"stem":["다른 사람과 처음 가는 곳을 둘러볼 때","학급 아이들을 처음 만날 때"]},{"s":3,"l":8,"r":9,"txt":["오늘 안에 해낼 일 하나를 같이 정한다","누가 어떤 도움을 줄 수 있을지 짚어 본다","학생이 오늘 마칠 수 있는 작은 과제를 정한다","필요한 도움에 맞춰 교내 담당자를 연결한다"]},{"s":2,"l":27,"r":21,"txt":["길 찾기를 배우는 일행에게 우회로를 맡겨 본다","반응이 좋았던 코스에 들를 곳을 한 군데 더한다","이제 막 발표에 재미를 붙인 학생에게 기회를 준다","반응이 가장 좋은 활동을 한 단계 더 발전시킨다"],"stem":["일행과 가던 길이 막혔을 때","발표 시간이 예상보다 더 남았을 때"]},{"s":6,"l":26,"r":30,"txt":["우리 선택이 주변 사람들에게 미칠 영향도 짚는다","아직 말하지 않은 사람에게 생각을 물어본다","수업 방식을 바꾸면 다른 학년에 미칠 영향도 살핀다","논의에 빠져 있던 동료에게도 의견을 묻는다"]},{"s":8,"l":24,"r":0,"txt":["여행지 모임 게시판에 먼저 인사를 남긴다","이동 경로를 몇 가지 그려 보고 하나를 고른다","처음 만나는 외부 강사에게 먼저 인사를 건넨다","참가 인원에 따라 쓸 수 있는 동선을 몇 가지 짠다"]},{"s":4,"l":29,"r":13,"txt":["최근 다툰 일에서 서로 뜻이 같았던 점을 찾는다","남은 집안일을 처리할 순서대로 적어 본다","의견이 갈린 동료들이 동의할 만한 점을 찾는다","다음 수업의 준비물을 쓸 순서대로 놓는다"]},{"s":5,"l":32,"r":14,"txt":["처음 보는 거리에서 기분 좋은 볼거리를 찾는다","오늘 꼭 가고 싶던 한 곳부터 찾아간다","첫날 함께할 신나는 활동을 들뜬 목소리로 소개한다","첫 주에 학급이 함께 이룰 목표 하나를 제시한다"]},{"s":9,"l":25,"r":12,"txt":["그때그때 상황에 맞춰 계획을 바꾼 날을 꼽는다","지난달에 겪은 불편이 또 생길지 미리 살핀다","학생 반응에 맞춰 즉석에서 바꾼 활동을 떠올린다","지난 학기에 겪은 문제가 다시 생길지 살핀다"],"stem":["한 달을 돌아보며 다음 달을 준비할 때","한 학기를 마무리하며 다음 학기를 준비할 때"]},{"s":1,"l":19,"r":23,"txt":["최근 겪은 일을 장면이 그려지게 들려준다","친구들에게 선보이고 싶던 작품을 꺼낸다","학생의 반응을 실제 대화처럼 생생하게 전한다","학교를 대표해 사례를 발표하는 역할에 나선다"]},{"s":8,"l":11,"r":33,"txt":["공동 경비를 나눌 때 모두에게 같은 기준을 쓴다","가까운 친구와 단둘이 걸을 시간을 마련한다","희망자가 몰린 역할은 누구든 추첨으로 정한다","오래 호흡을 맞춰 온 동료와 한 팀을 꾸린다"]},{"s":3,"l":0,"r":3,"txt":["몇 가지 방법을 놓고 각각의 결과를 짚어 본다","낯선 문제라면 관련 지식을 새로 익힌다","학생이 택할 수 있는 해결 경로를 여럿 짚어 본다","처음 접한 고민이라면 관련 상담법을 배워 본다"]},{"s":4,"l":15,"r":9,"txt":["친구에게 보내 주기로 한 자료를 챙긴다","남는 시간에 맞춰 오늘 할 일을 다시 배치한다","학생에게 답해 주기로 한 질문을 챙긴다","다음 활동에 맞춰 교실 책상 배치를 바꾼다"]},{"s":0,"l":24,"r":25,"txt":["같은 관심사를 가진 사람에게 먼저 말을 건다","그날 모임 분위기에 맞춰 할 일을 고른다","처음 보는 교사에게 수업 얘기로 말을 건다","동료들 반응을 보며 준비한 첫 활동을 바꾼다"],"stem":["처음 가 본 취미 모임에서","새 수업을 준비하는 모임에서"]},{"s":9,"l":10,"r":26,"txt":["내가 소중히 여기는 일에 쓴 시간을 살핀다","별개로 보였던 두 일이 어떻게 이어졌는지 짚는다","내 교육 원칙이 드러난 수업 장면을 되짚는다","교실과 가정의 변화가 어떻게 이어졌는지 살핀다"]},{"s":8,"l":13,"r":14,"txt":["예약한 곳을 날짜와 시간 순으로 정리한다","가장 가고 싶은 곳부터 일정을 잡는다","행사 당일 할 일을 시간대별로 적는다","행사 취지에 꼭 맞는 활동부터 고른다"]},{"s":7,"l":9,"r":20,"txt":["내일 동선이 겹치는 볼일을 한데 묶는다","오늘 운동 기록이 친구들 중 몇 등인지 확인한다","다음 반 인원에 맞춰 모둠별 교구를 다시 나눈다","오늘 우리 반의 퀴즈 기록을 다른 반과 견줘 본다"],"stem":["친구들과 운동한 날 저녁에","반 대항 활동을 마친 뒤에"]},{"s":2,"l":23,"r":31,"txt":["바뀐 일정에서도 모임의 핵심 역할을 자청한다","함께하는 사람의 취향에 맞춰 대안을 고른다","내가 준비한 특별 시연을 보여 줄 시간을 남긴다","학생마다 막힌 지점에 맞춰 힌트를 달리 준다"],"stem":["친구 모임의 일정이 바뀔 때","수업 시간이 예상보다 줄었을 때"]},{"s":3,"l":18,"r":15,"txt":["꺼내기 어려운 얘기라도 내 입장을 분명히 밝힌다","도와주겠다고 한 일은 마무리까지 맡는다","서로 피하던 문제를 학생에게 직접 꺼낸다","학생과 약속한 날에 처리 결과를 알려 준다"]},{"s":5,"l":10,"r":2,"txt":["내 소비 원칙에 맞는 가게를 고른다","눈에 띄는 가게 정보를 지도에 저장한다","내가 수업에서 가장 소중히 여기는 가치를 말한다","학생들이 좋아하는 책이나 활동을 조사한다"]},{"s":6,"l":33,"r":25,"txt":["평소 속얘기를 나누는 친구와 따로 대화한다","대화 중 새로 나온 사정에 맞춰 생각을 바꾼다","오래 호흡을 맞춘 동료와 따로 이야기를 나눈다","새로 알게 된 학급 사정에 맞춰 방법을 바꾼다"]},{"s":1,"l":7,"r":12,"txt":["이 모임이 처음 생겼을 때의 이야기를 꺼낸다","다음 약속을 잡기 전에 걸리는 일부터 살핀다","지금의 절차를 처음 도입한 사정을 물어본다","결정하기 전에 놓친 위험이 있는지 살핀다"]},{"s":4,"l":3,"r":20,"txt":["궁금했던 분야의 짧은 강의를 들어 본다","다른 사람이 세운 기록을 넘는 데 도전한다","익숙하지 않은 수업 도구의 기능을 익힌다","다른 반과 우리 반의 활동 기록을 견줘 본다"]},{"s":8,"l":4,"r":18,"txt":["이번 여행이 내게 어떤 의미일지 곰곰이 생각한다","여행지를 못 정하면 결정을 이끌고 나선다","행사를 여는 이유를 혼자 곱씹어 본다","결정이 미뤄진 사안에 내 입장을 분명히 밝힌다"]},{"s":9,"l":31,"r":19,"txt":["친구마다 유독 좋아했던 일이 무엇인지 떠올린다","한 달 동안 겪은 일을 짧은 이야기로 엮어 본다","학생마다 유독 몰입했던 활동을 짚어 본다","우리 반의 한 학기를 한 편의 이야기로 엮는다"]},{"s":0,"l":22,"r":2,"txt":["내 판단에 따라 시작할 방법을 정한다","여러 사람이 남긴 입문 후기를 모은다","내 판단을 믿고 첫 수업 방식을 정한다","같은 단원을 다룬 수업 사례를 모은다"]},{"s":6,"l":11,"r":27,"txt":["누구에게나 같은 기준을 적용하자고 한다","의견을 낸 친구가 생각을 발전시키도록 돕는다","각 반에 같은 기준을 적용하자고 제안한다","학생이 조금씩 나아진 사례를 들어 설명한다"]},{"s":1,"l":14,"r":17,"txt":["이야기가 길어지면 오늘 모인 목적을 상기시킨다","해 보자는 말이 나오면 그 자리에서 예약한다","화제가 바뀌면 오늘 정할 안건으로 돌아간다","의견이 나오면 그 자리에서 초안을 쓰기 시작한다"]},{"s":5,"l":4,"r":26,"txt":["어떤 곳이 내게 편안한지 곰곰이 생각한다","이곳과 내가 사는 동네의 연결고리를 찾아본다","내게 좋은 담임이란 어떤 사람인지 곱씹는다","서로 다른 학생들의 경험이 맞닿는 지점을 찾는다"]},{"s":8,"l":9,"r":5,"txt":["일행의 일정에 맞춰 이동 순서를 조정한다","여행을 다녀온 뒤 달라질 일상을 그려 본다","장소별로 필요한 인력과 물품을 배치한다","행사가 끝나고 달라질 학교 모습을 그려 본다"]},{"s":6,"l":28,"r":16,"txt":["상대가 어떤 마음으로 한 말인지 헤아린다","이야기가 처음 어긋난 대목을 찾아 바로잡는다","동료가 어떤 점을 걱정하는지 물어본다","기존 수업에서 막혔던 부분의 개선안을 낸다"]},{"s":1,"l":21,"r":24,"txt":["지난번에 가장 즐긴 놀이에 재미를 더할 방법을 찾는다","친구가 데려온 낯선 사람에게 먼저 말을 건넨다","잘된 수업 사례에서 더 살릴 부분을 짚어 준다","처음 보는 동료에게 다가가 대화를 시작한다"]},{"s":7,"l":33,"r":32,"txt":["가까운 사람에게 오늘의 속사정을 들려준다","오늘 웃음이 났던 일을 주변에 들려준다","꾸준히 대화해 온 학생과 따로 이야기를 잇는다","오늘 수업에서 즐거웠던 순간을 함께 나눈다"]},{"s":8,"l":23,"r":7,"txt":["일행이 오래 기억할 특별한 체험을 기획한다","지난 나들이에서 반응이 좋았던 곳을 떠올린다","학교 밖에도 소개할 만한 대표 행사를 기획한다","예전 행사 기록에서 지금 형식이 생긴 배경을 찾는다"]},{"s":4,"l":2,"r":19,"txt":["나중에 읽을 만한 글을 따로 저장한다","최근 겪은 일을 친구에게 들려줄 말로 풀어 본다","다음 수업에 쓸 만한 사진을 모아 둔다","다음 시간에 쓸 설명을 쉬운 비유로 바꿔 본다"]},{"s":5,"l":25,"r":0,"txt":["걷다가 눈길이 가는 쪽으로 발길을 돌린다","목적지까지 갈 수 있는 길을 여럿 짚어 본다","첫날 분위기에 따라 활동 순서를 바꾼다","학생 반응에 따라 택할 진행안을 몇 가지 준비한다"]},{"s":6,"l":21,"r":17,"txt":["두 제안에서 가장 좋은 부분을 더 다듬는다","나온 안 중 하나를 골라 바로 시험해 본다","이미 반응이 좋은 활동을 더 발전시킬 방법을 낸다","한 차시만 먼저 적용해 보자고 제안한다"]},{"s":1,"l":15,"r":1,"txt":["지난번에 맡기로 한 준비물을 챙겨 간다","평소와 다르게 놀 방법을 제안한다","지난 회의에서 맡은 일의 진행 상황을 알린다","다른 분야의 사례를 응용한 아이디어를 낸다"]},{"s":8,"l":3,"r":29,"txt":["여행지에서 새로 배울 만한 체험 수업을 찾는다","일행이 다 같이 동의할 코스를 찾는다","맡은 일에 필요한 새 기술을 익힌다","부서별 요구를 조율할 절충안을 찾는다"]},{"s":9,"l":9,"r":11,"txt":["서로 바쁜 요일에 맞게 집안일을 다시 나눈다","집안일이 한 사람에게 몰리지는 않았는지 본다","다음 학기에는 어떤 역할을 합치거나 나눌지 정한다","학생들에게 발표 기회가 고르게 돌아갔는지 본다"],"stem":["한 달간 집안일을 어떻게 나눴는지 볼 때","한 학기 동안의 학급 활동을 돌아볼 때"]},{"s":3,"l":16,"r":24,"txt":["어떤 점이 걸리는지 짚고 해결책을 찾는다","친구와 같이 가서 낯선 사람에게 먼저 말을 건다","학생과 함께 문제가 생긴 지점을 찾아본다","내가 먼저 공통 관심사로 가볍게 말을 건다"],"stem":["친구가 처음 가는 모임이 걱정된다고 할 때","새로 온 학생이 적응이 어렵다고 할 때"]},{"s":7,"l":6,"r":25,"txt":["오늘 유독 피곤했던 이유를 일정에서 찾는다","지금 몸 상태에 맞춰 저녁 계획을 바꾼다","학생들의 답을 비교해 자주 틀린 이유를 찾는다","학생들 반응에 맞춰 마무리 방식을 바꾼다"]},{"s":8,"l":19,"r":21,"txt":["여행지의 풍경을 눈앞에 보이듯 일행에게 설명한다","지난번에 가장 좋았던 코스를 더 알차게 짠다","행사의 묘미를 살리는 짧은 소개 문구를 쓴다","작년에 인기 있던 순서의 완성도를 더 높인다"]},{"s":2,"l":10,"r":3,"txt":["일정이 바뀌어도 지키고 싶은 원칙을 짚어 본다","새로 맡게 된 일이 있으면 그 요령을 익힌다","진도를 바꿔도 지킬 수업 원칙을 짚어 본다","예상 못 한 질문을 계기로 새 내용을 공부한다"]},{"s":4,"l":26,"r":28,"txt":["서로 다른 인연이 이어진 과정을 떠올린다","아까 말수가 적었던 사람의 마음을 헤아린다","학생끼리 주고받은 말이 반 분위기에 준 영향을 짚는다","표정이 어두웠던 학생에게 안부를 묻는다"]},{"s":0,"l":30,"r":9,"txt":["처음 해 보는 사람도 끼도록 자리를 마련한다","각자 쓸 수 있는 시간에 맞춰 역할을 나눈다","누구나 손쉽게 참여할 첫 활동을 짠다","교구 수에 맞춰 모둠 구성을 조정한다"],"stem":["여럿이 취미 모임을 꾸릴 때","새 단원의 모둠 활동을 짤 때"]},{"s":3,"l":1,"r":31,"txt":["고민을 전혀 다른 각도에서 볼 질문을 던진다","그 사람에게 평소 잘 맞던 방법을 권한다","다른 직업의 하루를 상상해 보자고 한다","그 학생이 편하게 느끼는 방식으로 대화를 연다"],"stem":["가까운 사람이 고민을 꺼냈을 때","학생이 진로 고민을 말할 때"]},{"s":7,"l":19,"r":10,"txt":["오늘 있었던 일을 가족에게 실감 나게 들려준다","소중히 여기는 원칙을 지켰는지 돌아본다","배운 내용을 짧은 이야기로 들려준다","오늘 수업에서 꼭 지키고 싶던 가치를 되짚는다"]},{"s":8,"l":6,"r":32,"txt":["교통편별로 실제 드는 시간과 비용을 따져 본다","일행이 기대할 만한 즐거운 장면을 이야기한다","작년 참여 인원을 근거로 부스 수를 가늠한다","학생들이 신나 할 대목을 동료들에게 들려준다"]},{"s":6,"l":2,"r":4,"txt":["서로의 주장과 관련된 글을 모아 본다","혼자서 쟁점의 의미를 깊이 생각해 본다","여러 방식으로 진행한 수업 사례를 모아 둔다","각 방식에 깔린 교육관을 혼자 곱씹어 본다"]},{"s":2,"l":5,"r":1,"txt":["바뀐 일정이 이어지면 일상이 어떨지 그려 본다","취소된 나들이를 집에서 즐길 놀이로 바꿔 본다","새 흐름을 따라가면 학생들이 어디까지 갈지 그려 본다","뜻밖의 답변에 다른 교과 내용을 엮어 본다"]},{"s":0,"l":16,"r":29,"txt":["시작을 가로막던 문제부터 풀어 본다","함께할 사람들이 두루 동의하는 방식을 찾는다","지난번에 학생들이 막혔던 부분의 설명을 고친다","동학년 교사들이 함께 쓸 수 있는 절충안을 찾는다"]},{"s":5,"l":20,"r":33,"txt":["일행과 누가 먼저 길을 찾는지 겨뤄 본다","오랜 친구와 단둘이 천천히 둘러본다","다른 반의 기록에 도전하는 놀이를 준비한다","학생과 일대일로 대화하는 시간을 마련한다"],"stem":["친구들과 낯선 동네를 둘러볼 때","새 학급의 첫 활동을 정할 때"]},{"s":1,"l":30,"r":3,"txt":["대화에 끼지 못한 친구에게 이야기를 청한다","친구에게 새 취미의 요령을 한 가지 배운다","아직 말하지 않은 동료에게 의견을 묻는다","동료가 활용한 수업 기법을 자세히 배워 본다"]},{"s":9,"l":24,"r":6,"txt":["이번 달에 새로 알게 된 사람에게 안부를 묻는다","모임에 사람이 많이 온 날의 공통점을 찾는다","학기 말 모임에서 낯선 동료에게 먼저 말을 건넨다","학기 중 참여율이 높았던 수업의 공통점을 찾는다"],"stem":["한 달 동안의 모임을 돌아볼 때","학기 말에 동료들과 한 학기를 돌아볼 때"]},{"s":7,"l":23,"r":8,"txt":["오늘 해낸 일 중 남에게 선보일 한 가지를 고른다","오늘 할 일 목록에 남은 마지막 한 가지를 끝낸다","공개 수업에서 선보이고 싶은 장면을 기록한다","계획했던 마지막 문제까지 풀이를 마친다"]},{"s":3,"l":11,"r":19,"txt":["입장이 바뀌어도 같은 기준을 쓸지 묻는다","내가 비슷한 일을 겪던 때의 이야기를 들려준다","친구 입장에서도 같은 판단을 할지 묻는다","학생의 사연을 내 말로 정리해 들려준다"],"stem":["친구가 다툰 일을 털어놓을 때","학생이 친구와 다툰 일을 말할 때"]},{"s":1,"l":20,"r":18,"txt":["친구들과 점수를 겨룰 만한 놀이를 제안한다","의견이 갈리면 내가 원하는 쪽을 분명히 말한다","다른 학교의 기록을 넘어설 목표를 제안한다","결론이 나지 않은 안건에 내 입장을 밝힌다"]},{"s":6,"l":12,"r":10,"txt":["각 방법에서 나중에 곤란해질 점을 따져 본다","어느 쪽을 택하든 지키고 싶은 원칙을 밝힌다","새 지도법을 쓸 때 생길 수 있는 문제를 살핀다","그 지도법으로 지키려는 교육적 가치를 설명한다"]},{"s":9,"l":30,"r":15,"txt":["이달 모임에 못 온 친구를 다음 약속에 초대한다","친구에게 해 주기로 한 일 중 남은 것을 확인한다","학급 활동에 참여할 기회가 적었던 학생을 살핀다","학생들에게 지키지 못한 약속이 있는지 점검한다"]},{"s":4,"l":32,"r":7,"txt":["오늘 기분 좋게 웃었던 장면을 떠올린다","예전 사진을 보며 그때의 일을 되짚어 본다","방금 수업에서 웃음이 터진 장면을 떠올린다","지난 수업 기록을 펼쳐 그때의 흐름을 되짚는다"]},{"s":3,"l":33,"r":14,"txt":["지난번에 나눈 속얘기를 이어 간다","지금 가장 풀고 싶은 문제 하나를 묻는다","지난 상담에서 나눈 이야기를 이어 간다","지금 가장 시급한 고민 한 가지를 함께 고른다"]},{"s":7,"l":29,"r":27,"txt":["말다툼한 친구와 뜻이 같았던 부분을 짚어 본다","같이 연습한 친구에게 전보다 나아진 점을 알려 준다","토론에서 양쪽이 동의한 점을 정리한다","학생이 전보다 구체적으로 답한 점을 짚어 준다"]},{"s":1,"l":28,"r":22,"txt":["친구의 표정에서 오늘 기분을 읽어 본다","내가 고른 장소가 좋겠다고 자신 있게 말한다","동료의 말투에서 어떤 점이 부담인지 가늠한다","내 판단을 믿고 수업 방향을 자신 있게 제안한다"]},{"s":4,"l":12,"r":16,"txt":["다가오는 약속에 차질이 생길 만한 점을 살핀다","집에서 쓰다 고장 난 물건을 꺼내 손본다","다음 활동에서 막힐 만한 대목을 미리 살핀다","방금 수업에서 오류가 난 자료를 손본다"]},{"s":2,"l":17,"r":30,"txt":["곧바로 다른 모임 장소에 예약 전화를 건다","바뀐 시간에 함께하지 못할 사람이 있는지 살핀다","방금 떠오른 활동을 그 자리에서 시작한다","활동이 바뀌면서 빠진 학생이 없는지 살핀다"]},{"s":7,"l":26,"r":2,"txt":["오늘 내 선택이 주변 사람들에게 준 영향을 짚어 본다","오늘 알게 된 식당을 지도에 저장해 둔다","오늘 한 활동이 다음 단원과 어떻게 이어질지 짚는다","다음 반에도 소개하고 싶은 질문을 적어 둔다"]},{"s":9,"l":27,"r":7,"txt":["가까운 사람이 전보다 나아진 점을 짚어 본다","이번 달의 큰일이 어떻게 시작됐는지 돌아본다","학생이 처음으로 해낸 일을 찾아 알려 준다","학기 초 기록으로 학급이 달라진 과정을 짚는다"]},{"s":0,"l":0,"r":8,"txt":["몇 가지 시작 방법 중 내게 맞는 길을 고른다","첫날에 해낼 작은 목표 하나를 정한다","같은 내용을 설명할 여러 경로를 구상한다","첫 수업 안에 끝낼 활동의 분량을 정한다"]},{"s":2,"l":32,"r":24,"txt":["계획이 바뀌어 오히려 반가운 점을 찾는다","기다리는 틈에 옆 사람과 가볍게 말을 튼다","뜻밖의 대답에서 재미있는 점을 짚어 준다","아직 낯선 학생에게 가볍게 말을 건다"],"stem":["약속 장소가 바뀌어 기다릴 때","여러 반이 섞인 수업에 여유가 생길 때"]},{"s":7,"l":17,"r":1,"txt":["미루던 일을 잠들기 전에 5분이라도 해 본다","오늘 겪은 일에 색다른 제목을 붙여 본다","다음 시간에 쓸 활동을 그 자리에서 짧게 시도한다","오늘 배운 개념에 어울릴 별명을 지어 본다"]},{"s":4,"l":27,"r":5,"txt":["친구의 연습 영상을 보고 나아진 점을 알려 준다","몇 년 뒤 살고 싶은 집의 모습을 그려 본다","학생의 지난 글과 비교해 나아진 점을 짚어 본다","학년 말에 학생들이 함께 해낼 일을 그려 본다"]},{"s":8,"l":8,"r":10,"txt":["예약 목록에 남은 일을 한 건씩 끝낸다","평소 지키는 여행 원칙에 맞게 숙소를 고른다","준비 목록에서 마친 일을 하나씩 지운다","행사의 취지에 맞게 예산을 쓸 곳을 정한다"]},{"s":3,"l":2,"r":13,"txt":["도움이 될 만한 글이나 영상을 찾아 건넨다","지금부터 할 일을 순서대로 적어 준다","비슷한 고민을 다룬 책이나 자료를 찾아 준다","상담 뒤에 할 일을 단계별로 정리해 준다"]},{"s":1,"l":4,"r":29,"txt":["쉽게 답하기 어려운 질문을 꺼내 함께 생각한다","서로 다른 의견이 나오면 공통점을 짚어 준다","논의 중인 질문을 혼자 곱씹어 본다","서로 다르게 표현한 의견에서 합의점을 찾는다"]},{"s":2,"l":0,"r":28,"txt":["같은 목적지로 가는 다른 길을 두어 개 견줘 본다","함께 가려던 사람의 아쉬움을 말로 짚어 준다","같은 목표에 닿을 다른 활동을 몇 가지 떠올린다","수업이 바뀐 뒤 학생들 표정에서 마음을 읽어 본다"]},{"s":0,"l":15,"r":32,"txt":["함께할 사람에게 내가 맡을 몫을 약속한다","앞으로 가장 즐거울 순간을 그려 본다","학생들과 약속한 활동을 수업 계획에 넣는다","학생들이 즐거워할 순간을 상상하며 활동을 짠다"]},{"s":9,"l":16,"r":8,"txt":["한 달 내내 불편했던 물건을 찾아 손본다","이달에 하려던 일 중 몇 가지를 마쳤는지 센다","학생들이 자주 막힌 부분의 설명을 손본다","학기 초에 계획한 활동 중 몇 가지를 마쳤는지 센다"]},{"s":5,"l":1,"r":6,"txt":["낯선 풍경을 보며 이야기를 지어 본다","이곳에 사람이 모이는 이유를 살펴본다","학생들이 서로를 소개할 색다른 방법을 떠올린다","첫 설문에서 학생들의 응답 경향을 살펴본다"]},{"s":3,"l":17,"r":22,"txt":["함께 할 수 있는 일부터 바로 손을 댄다","내 경험에 비춰 확신이 드는 방법을 권한다","학생과 함께 첫 행동을 바로 연습해 본다","내 판단으로 가장 적절한 선택지를 권한다"]},{"s":0,"l":18,"r":11,"txt":["함께할 사람들에게 원하는 방향을 분명히 말한다","참여하는 사람 모두에게 적용할 규칙을 정한다","논의 중인 수업 방향에 내 입장을 분명히 밝힌다","모든 학생에게 적용할 평가 기준을 세운다"]},{"s":1,"l":5,"r":16,"txt":["몇 년 뒤 서로 어떻게 지낼지 이야기한다","지난 모임에서 불편했던 점을 고칠 방법을 낸다","몇 년 뒤 학교가 어떤 모습일지 이야기한다","계속 되풀이된 문제를 고칠 방안을 제시한다"]},{"s":9,"l":1,"r":28,"txt":["이번 달에 즐긴 두 가지를 합쳐 새 놀이를 생각한다","친한 사람이 유난히 힘들어하던 순간을 떠올린다","서로 다른 두 수업을 엮을 아이디어를 적어 본다","한 학생의 표정이 유독 밝아졌던 순간을 떠올린다"]},{"s":6,"l":13,"r":23,"txt":["쟁점을 하나씩 다룰 순서를 정한다","내 제안이 모두에게 미칠 영향을 강조한다","두 수업 방식을 비교할 항목을 순서대로 정한다","내 제안으로 학교 전체가 달라질 점을 강조한다"]},{"s":7,"l":21,"r":12,"txt":["오늘 잘한 일을 더 잘할 방법을 생각한다","내일 일정에서 차질이 생길 만한 곳을 짚어 본다","잘 쓴 답변을 한층 다듬을 질문을 던진다","과제를 하다 헷갈릴 만한 부분을 짚어 준다"]},{"s":2,"l":29,"r":18,"txt":["일행이 모두 받아들일 만한 절충안을 찾는다","이제 어느 쪽으로 갈지 앞장서서 결정한다","학생들이 함께 받아들일 수 있는 대안을 찾는다","남은 시간에 무엇을 할지 분명히 정해 알린다"]},{"s":4,"l":31,"r":0,"txt":["친구들 취향에 맞춰 한 명씩 선물 후보를 골라 본다","주말 날씨에 따라 바꿔 쓸 나들이 코스를 짜 본다","학생마다 관심을 보일 만한 예시를 따로 고른다","다음 시간에 쓸 활동 순서를 두세 가지 짜 본다"]},{"s":5,"l":13,"r":22,"txt":["지도에 들를 곳을 순서대로 표시한다","갈림길에서 내 방향 감각을 믿고 길을 고른다","등교부터 하교까지 하루 일과를 차례로 안내한다","첫날 반 분위기를 보고 내 판단대로 활동을 정한다"]},{"s":0,"l":5,"r":21,"txt":["몇 달 뒤 이 취미를 즐기는 내 모습을 그려 본다","이미 잘하는 걸 더 살릴 수 있는 취미를 고른다","학생이 배운 내용을 교실 밖에서 쓸 장면을 그려 본다","지난번에 반응이 좋았던 활동을 한층 더 다듬는다"]}]
 const checkTexts=[["계획이 틀어질 때 쓸 다른 방법을 미리 정했다","같은 개념을 가르칠 다른 방법을 준비했다"],["서로 다른 취미를 섞어 새 놀이를 생각해 냈다","서로 다른 두 과목의 소재로 활동을 만들었다"],["나중에 가 보고 싶은 곳을 지도에 저장했다","다음에 꺼내 쓸 수업 사례를 모아 두었다"],["해 보지 않은 기술을 영상으로 따라 익혔다","처음 접한 수업 방법을 익히려고 연습했다"],["산책하면서 궁금했던 질문 하나를 곱씹었다","학생이 던진 질문을 수업 뒤에도 곱씹었다"],["반년 뒤에 보내고 싶은 하루를 그려 봤다","학년 말에 학생들이 해낼 일을 그려 봤다"],["달라진 지출의 원인을 지난달 내역에서 찾았다","오답이 몰린 이유를 학생들의 풀이에서 찾았다"],["지금의 습관이 언제부터 생겼는지 되짚었다","지금의 학급 규칙을 만든 계기를 되짚었다"],["오늘 하기로 정해 둔 분량을 끝냈다","그날 정한 분량만큼 피드백을 마쳤다"],["가족이나 친구의 일정에 맞춰 할 일을 나눴다","동료가 비는 시간에 맞춰 업무를 다시 나눴다"],["내가 중요하게 여기는 일에 쓸 시간을 따로 뺐다","시간이 빠듯해도 내 교육 원칙에 맞는 활동을 남겼다"],["여럿이 쓴 비용을 미리 합의한 기준으로 나눴다","비슷한 요청에 같은 기준으로 답했다"],["신청하기 전에 취소할 때 드는 비용을 확인했다","활동을 정하기 전에 생길 수 있는 어려움을 짚었다"],["평소 하던 순서대로 집안일을 처리했다","정해 둔 순서에 따라 수업 준비물을 챙겼다"],["가장 하고 싶은 일 하나를 위해 다른 약속을 미뤘다","핵심 목표에 시간을 쓰려고 다른 활동을 덜어 냈다"],["누군가에게 해 주기로 한 일을 끝까지 챙겼다","학생에게 알아봐 주기로 한 내용을 찾아 알려 줬다"],["계속 불편하던 물건을 손봐서 다시 썼다","자주 막히던 활동의 한 단계를 고쳐 다시 진행했다"],["마음에 든 아이디어를 그날 바로 시도했다","떠오른 아이디어를 바로 다음 수업에 써 봤다"],["모임에서 결정이 미뤄지자 내 입장을 먼저 밝혔다","의견이 갈린 회의에서 한 가지 안을 밀고 나갔다"],["복잡한 이야기를 친숙한 예에 빗대어 설명했다","어려운 개념을 학생들이 아는 이야기에 빗댔다"],["다른 사람의 기록을 넘는 걸 목표로 연습했다","다른 학급의 기록을 뛰어넘는 목표를 세웠다"],["이미 잘하는 취미 활동의 완성도를 한 단계 높였다","잘 풀린 수업에 더 깊이 다룰 질문을 보탰다"],["주변 의견이 갈릴 때 내 판단을 믿고 골랐다","의견이 엇갈려도 내가 맞다고 본 지도법을 택했다"],["내가 만든 것을 여럿에게 보여 주고 반응을 물었다","내 수업 사례를 여러 동료 앞에서 소개했다"],["처음 만난 사람에게 먼저 말을 걸었다","낯선 동료에게 먼저 다가가 이야기를 나눴다"],["그날 기분에 맞춰 하려던 일을 바꿨다","학생들의 반응을 보고 준비한 활동을 바꿨다"],["지금의 관심사가 옛 인연과 어떻게 이어지는지 생각했다","한 학생의 변화가 반 전체에 미친 영향을 살펴봤다"],["지인이 전보다 나아진 점을 구체적으로 짚어 줬다","학생에게 지난번보다 나아진 부분을 짚어 줬다"],["말투가 달라진 친구에게 마음이 어떤지 물었다","표정이 어두워진 학생에게 기분을 물었다"],["의견이 달랐던 사람들과 공통으로 원하는 점을 찾았다","두 의견에서 다들 동의할 수 있는 부분을 찾았다"],["모임에서 말이 없던 사람에게도 의견을 물었다","활동에 끼지 못한 학생에게 참여할 방법을 제안했다"],["친구마다 취향에 맞춰 다른 선물을 골랐다","같은 과제라도 학생마다 다른 힌트를 줬다"],["지친 친구들에게 함께 웃을 만한 이야기를 들려줬다","반 분위기가 처졌을 때 반가운 소식을 전했다"],["오래 알고 지낸 친구와 단둘이 속얘기를 나눴다","평소 믿고 지내는 동료와 따로 고민을 나눴다"]]
+const newChoices=[[["약속 장소를 잇는 길을 몇 가지 그려 본다","체험장을 도는 경로를 몇 가지 짜 본다"],["맛집 탐방에 사진 미션을 섞어 보자고 한다","보물찾듯 전시물을 찾아보는 활동을 제안한다"],["친구들이 추천한 가게를 지도에 모아 둔다","체험 장소별로 안내 자료를 모아 둔다"],["다 같이 처음 배워 볼 만한 공방 수업을 찾는다","나도 새 기술을 익힐 수 있는 체험을 찾아본다"],["내게 좋은 모임이란 어떤 자리인지 곱씹는다","교실을 벗어나 배우는 의미를 혼자 곱씹는다"],["몇 년 뒤에도 함께 떠올릴 하루를 그려 본다","체험 뒤 학생들이 달라질 모습을 그려 본다"],["후기에 적힌 대기 시간으로 식사 시간을 가늠한다","지난 기록으로 모둠별 체험 시간을 가늠한다"],["처음 이 모임을 만들던 날 이야기를 꺼낸다","이 체험을 처음 시작한 까닭을 알아본다"],["미뤄 둔 예약을 한 건씩 끝내 나간다","준비 목록에서 끝낸 일을 하나씩 지워 간다"],["친구들 도착 시간에 맞춰 차편을 나눈다","인솔 인원에 맞춰 모둠 구성을 조정한다"],["내가 지켜 온 소비 원칙에 맞는 가게를 고른다","평소 내 교육관과 잘 맞는 체험을 고른다"],["공동 경비를 나눌 기준부터 제안한다","인기 체험에 참여할 학생의 선정 기준을 정한다"],["예약을 취소하면 얼마를 물어야 할지 확인한다","비가 오면 이용이 어려운 구간을 미리 짚어 본다"],["모이는 시간부터 헤어질 때까지 시간표를 짠다","집합부터 귀교까지 분 단위로 일정표를 짠다"],["꼭 하고 싶은 한 가지를 중심으로 일정을 짠다","이번 체험에서 꼭 익힐 한 가지를 고른다"],["내가 맡은 식당 예약은 언제까지 할지 약속한다","내가 맡은 안내문을 언제까지 보낼지 약속한다"],["지난번에 자꾸 길을 헤맸던 구간을 손본다","지난번 학생들이 오래 기다린 구간을 손본다"],["장소 얘기가 나오면 바로 빈자리를 문의한다","떠오른 체험 과제를 그 자리에서 해 본다"],["후보지가 좁혀지면 앞장서서 갈 곳을 정한다","의견이 갈리는 일정의 최종 결정을 이끈다"],["친구들 귀에 쏙 들어올 초대 문구를 쓴다","학생들 귀에 쏙 들어올 체험 소개말을 짠다"],["친구들과 최고 기록을 겨룰 종목을 고른다","모둠끼리 솜씨를 겨룰 과제를 제안한다"],["인기 있던 놀이에 새 규칙을 더해 본다","호응이 가장 컸던 체험에 심화 단계를 더한다"],["내 안목을 믿고 처음 가는 식당을 추천한다","내 판단을 믿고 새로운 체험처를 추천한다"],["친구들이 두고두고 얘기할 깜짝 순서를 맡는다","학교를 대표할 만한 체험 프로그램을 구상한다"],["처음 보는 동네 사람에게 맛집을 물어본다","처음 만나는 체험 강사에게 먼저 말을 건다"],["당일 분위기에 맞춰 쓸 자유 시간을 둔다","현장 반응에 따라 순서를 바꿀 여지를 둔다"],["친구들 각자의 추억이 이어지는 장소를 찾는다","체험이 마을 사람들의 삶과 맞닿는 지점을 찾는다"],["요리를 막 배운 친구에게 간식 준비를 권한다","진행을 배워 가는 학생에게 짧은 순서를 맡긴다"],["친구들 말투에서 어떤 일정이 부담인지 읽는다","동료들의 표정에서 마음에 걸리는 점을 가늠한다"],["취향이 갈린 친구들이 다 수긍할 절충안을 찾는다","의견이 다른 동료들이 함께 수긍할 안을 찾는다"],["늦게 오는 친구도 합류하기 쉬운 장소를 고른다","참여를 망설이는 학생도 해 볼 활동을 고른다"],["친구마다 좋아할 만한 메뉴를 따로 골라 본다","학생마다 잘 맞을 체험 역할을 떠올린다"],["다 같이 웃음을 터뜨릴 만한 장면을 이야기한다","학생들이 신나 할 순간을 동료들과 이야기한다"],["오랜 친구와 단둘이 걸을 시간을 잡아 둔다","속얘기를 나누는 동료와 함께 준비를 맡는다"]],[["꾸준히 참여할 방법을 몇 가지 놓고 따져 본다","연구 주제에 접근할 몇 가지 방법을 견줘 본다"],["다른 취미를 섞은 색다른 활동을 제안한다","두 교과를 엮은 색다른 수업을 떠올린다"],["회원들이 추천한 도구의 이름을 적어 둔다","동료들이 소개한 수업 자료 링크를 모아 둔다"],["처음 보는 기술의 요령을 자세히 물어본다","처음 듣는 수업 기법을 예시로 익혀 본다"],["이 취미의 어떤 점에 끌렸는지 곰곰이 생각한다","좋은 수업이란 무엇인지 혼자 곱씹어 본다"],["반년 뒤 우리 모임이 어떤 모습일지 그려 본다","연구를 마칠 무렵 달라질 교실을 그려 본다"],["능숙한 회원들의 연습 방식에서 공통점을 찾는다","수업 효과를 어떤 근거로 판단했는지 묻는다"],["동네에 이 모임이 처음 생긴 사연을 묻는다","이 주제로 연구를 시작하게 된 배경을 묻는다"],["첫날 목표로 잡은 연습 분량을 채운다","오늘 만들기로 한 활동지 한 장을 완성한다"],["사람 수와 도구 수에 맞춰 연습할 조를 짠다","참여 교사들의 시간표를 맞춰 참관 순서를 짠다"],["모임에서 꼭 지키고 싶은 가치를 이야기한다","수업에서 양보하기 힘든 원칙을 소개한다"],["공용 도구를 같은 시간씩 나눠 쓰자고 한다","발표 시간을 모두에게 똑같이 나누자고 한다"],["가입을 결정하기 전에 부담될 조건을 살핀다","수업을 공개할 때 생길 어려움을 미리 짚어 본다"],["모임 날짜와 준비물을 수첩에 항목별로 적는다","연구 과정을 단계별로 나눠 표로 만든다"],["오늘 익히고 싶은 기술 하나에 시간을 쏟는다","여러 주제 중 먼저 다룰 질문 하나를 추린다"],["맡기로 한 뒷정리를 끝까지 챙긴다","내가 맡은 회의록을 언제까지 보낼지 약속한다"],["연습하다 자꾸 막히는 대목을 찾아 고쳐 본다","학생들이 자주 헷갈린 활동지 문구를 고쳐 본다"],["시범을 본 자리에서 곧장 따라 해 본다","이야기에 나온 활동을 그 자리에서 시연한다"],["다들 결정을 미루면 내가 나서서 방향을 잡는다","의견이 갈린 안건에 내 입장을 뚜렷이 밝힌다"],["취미를 시작한 사연을 짧은 일화로 들려준다","학생들과 주고받은 말로 수업 장면을 생생히 전한다"],["옆 사람과 누가 더 잘하는지 겨뤄 본다","다른 학교의 성과를 넘어설 목표를 제안한다"],["이미 손에 익은 기술을 한층 더 다듬는다","반응이 좋았던 활동의 매력을 더 살릴 길을 찾는다"],["여러 조언 중 내 감을 믿고 연습법을 고른다","추천이 엇갈리면 내 판단으로 수업안을 고른다"],["내 솜씨를 여럿 앞에서 선보일 기회를 찾는다","연구 성과를 학교 밖에 알릴 발표를 자청한다"],["옆자리에 앉은 회원과 가볍게 말을 튼다","다른 학교에서 온 교사에게 먼저 말을 건다"],["그날 쓸 수 있는 도구에 맞춰 연습법을 바꾼다","논의 흐름에 맞춰 준비해 온 질문을 바꾼다"],["이 모임과 동네의 다른 활동이 맞닿는 점을 찾는다","한 반의 변화가 다른 반에 미칠 영향을 짚어 본다"],["같이 연습한 회원이 아까보다 나아진 점을 짚어 준다","동료의 수업안이 초안보다 나아진 점을 알려 준다"],["옆 사람의 표정에서 낯선 자리의 어색함을 읽는다","수업을 공개한 동료의 말투에서 긴장을 읽는다"],["날짜를 두고 의견이 갈리면 절충안을 찾는다","연구 주제를 두고 갈린 양쪽 의견의 접점을 찾는다"],["짝을 못 찾은 회원에게 함께하자고 한다","아직 말할 기회가 없던 동료에게 의견을 묻는다"],["회원마다 어떤 방식의 연습을 즐기는지 묻는다","동료가 가르치는 학년에 맞춰 예시를 달리 든다"],["다 같이 웃을 만한 내 초보 시절 얘기를 꺼낸다","분위기가 처지면 교실에서 웃었던 일을 들려준다"],["마음이 맞는 한 사람과 긴 대화를 나눈다","한 동료와 수업 고민을 꾸준히 나눌 약속을 잡는다"]],[["결말까지 이어질 장면 순서를 두세 가지 짜 본다","남은 글을 묶을 순서를 두세 가지 짜 본다"],["친구들 웃음소리로 배경에 깔 박자를 만들어 본다","학생들이 그린 낙서를 쪽 번호 장식으로 바꿔 본다"],["친구들이 찍어 둔 촬영 현장 사진을 모아 둔다","본문에 못 실은 짧은 글을 한데 모아 둔다"],["처음 써 보는 자막 효과를 익혀 본다","글과 그림을 나란히 놓는 편집법을 익혀 본다"],["혼자 영상을 보며 우리가 담은 뜻을 곱씹어 본다","학생들 글에 담긴 속뜻을 혼자 곰곰이 생각한다"],["훗날 친구들과 영상을 다시 볼 모습을 그려 본다","졸업 뒤 학생들이 문집을 펼칠 장면을 그려 본다"],["친구들이 웃음을 터뜨린 장면들의 공통점을 찾는다","학생들이 여러 번 읽은 글의 공통점을 짚어 본다"],["처음 영상을 찍자고 했을 때 나눈 대화를 찾아본다","문집 이야기가 처음 나온 학급 회의록을 펼쳐 본다"],["남은 자막을 한 장면씩 끝까지 채운다","교정이 끝난 글마다 목록에 완료 표시를 한다"],["먼저 끝낸 친구와 남은 편집 분량을 다시 나눈다","남은 지면에 맞춰 글과 그림의 자리를 바꾼다"],["내가 소중히 여기는 우정의 의미를 끝 자막에 담는다","평소 소중히 여기는 배움의 의미를 머리말에 담는다"],["친구마다 화면에 나오는 시간을 고르게 맞춘다","학생마다 자기 글을 실을 쪽수를 똑같이 배정한다"],["농담이 다른 뜻으로 들릴 만한 장면을 살핀다","나중에 오해를 살 만한 표현이 있는지 살핀다"],["영상 파일 이름에 장면 순서대로 번호를 붙인다","쪽마다 같은 순서로 글꼴과 여백을 점검한다"],["꼭 전하고 싶은 내용에서 벗어난 장면을 덜어 낸다","문집에서 가장 강조할 주제를 하나로 좁힌다"],["내가 맡은 자막은 마지막 수정까지 챙긴다","맡기로 한 인쇄 일정은 책이 나올 때까지 챙긴다"],["목소리가 잘 안 들리는 구간의 잡음을 줄인다","인쇄할 때 잘려 나온 그림의 크기를 조절한다"],["자막 문구가 떠오르면 바로 화면에 넣어 본다","표지 시안이 나오면 그 자리에서 한 장 뽑아 본다"],["결말을 두고 말이 길어지면 내 입장을 분명히 밝힌다","의견이 갈린 글을 실을지 말지 내 입장을 밝힌다"],["첫 장면에 눈길을 끌 만한 한 줄을 쓴다","글마다 얽힌 사연이 전해지게 소개 문구를 쓴다"],["인기 영상의 조회수를 넘는 걸 목표로 삼는다","다른 반 문집보다 더 많이 읽히는 걸 목표로 삼는다"],["가장 웃겼던 장면의 자막 타이밍을 더 다듬는다","반응이 가장 좋았던 글의 끝 문장을 더 다듬는다"],["마지막에 넣을 장면은 내 감을 믿고 고른다","표지에 넣을 그림은 내 안목을 믿고 고른다"],["내가 만든 장면을 시사회에서 직접 소개하겠다고 한다","학교를 대표해 선보일 만한 작품을 골라 본다"],["친구가 데려온 처음 보는 사람에게도 감상을 묻는다","처음 만난 다른 반 선생님에게도 문집을 소개한다"],["막판에 들어온 장면에 맞춰 자막을 바꾼다","뒤늦게 들어온 시 한 편에 맞춰 차례를 고친다"],["한 친구의 말에 다른 친구가 움직인 순간을 찾는다","서로 다른 글에서 한 사건이 이어지는 대목을 찾는다"],["친구가 찍은 장면 중 구도가 나아진 곳을 짚어 준다","초고보다 생생해진 표현을 학생에게 짚어 준다"],["화면 속 모습이 낯설다는 친구의 마음을 헤아려 본다","자기 글이 실려 떨린다는 학생의 마음을 헤아려 본다"],["제목 후보 중 친구들이 두루 반기는 이름을 고른다","표지를 두고 의견이 갈리면 서로 동의할 안을 찾는다"],["촬영만 하던 친구에게도 화면에 나와 보라고 권한다","아직 글을 못 낸 학생에게 한 줄 소감을 청한다"],["친구들 각자의 말투를 살려 자막을 쓴다","학생마다 글의 분위기에 어울리는 삽화를 고른다"],["다 같이 웃을 만한 실수 장면을 끝에 붙인다","책이 나오면 다 같이 축하하자고 제안한다"],["가장 가까운 친구와 단둘이 완성본을 돌려 본다","한 해 동안 가까워진 학생과 따로 소감을 나눈다"]]]
+
+// Keep the 102 answers and the original four-week self-reports immutable.
+// The pair plan depends on the base answers only, never on the new answers.
+const newScenes=[
+ ['친구들과 하루 모임을 준비할 때','동료들과 하루 체험 활동을 준비할 때'],
+ ['동네 취미 모임에 처음 갔을 때','수업 연구 모임에 처음 참여할 때'],
+ ['친구들과 만든 영상을 마무리할 때','학생들과 학급 문집을 마무리할 때']
+]
+const responseLabels=['A에 더 가깝다','B에 더 가깝다','비슷하거나 고르기 어렵다']
+function closePairs(r,base=totals(r)){
+ if(flat(base))return []
+ const rk=rank(base),options=[],used=new Set(),out=[]
+ for(let i=0;i<34;i++)for(let j=i+1;j<34;j++){
+  const high=Math.min(rk[i],rk[j]),gap=Math.abs(base[i]-base[j])
+  if(high>10||gap>1)continue
+  const n=pairs.S.findIndex(q=>(q.l===i&&q.r===j)||(q.l===j&&q.r===i))
+  const direct=n<0?1:Math.abs(2-r.a[n])
+  // For adjacent scores a is always the initial leader.
+  const [a,d]=base[i]>=base[j]?[i,j]:[j,i]
+  const flip=n<0?(i+j+high)%2===0:pairs.S[n].l===a
+  options.push({a,d,gap,high,direct,flip})
+ }
+ options.sort((p,q)=>p.high-q.high||p.gap-q.gap||p.direct-q.direct||p.a-q.a||p.d-q.d)
+ for(const t of options){
+  if(used.has(t.a)||used.has(t.d))continue
+  used.add(t.a);used.add(t.d)
+  out.push(t);if(out.length===4)break
+ }
+ return out
+}
+const emptyRefine=r=>({v:1,a:Array(3*closePairs(r).length).fill(null)})
+function newItem(t,k,j){
+ const flip=j===1?!t.flip:t.flip
+ return {id:k*3+j,pair:k,scene:(k+j)%3,left:flip?t.d:t.a,right:flip?t.a:t.d}
+}
+function decision(t,k,answers){
+ const core=[newItem(t,k,0),newItem(t,k,1)]
+ const pick=q=>answers[q.id]===0?q.left:answers[q.id]===1?q.right:null
+ const countFor=i=>core.filter(q=>pick(q)===i).length
+ const firstDone=core.every(q=>answers[q.id]!==null)
+ const x=countFor(t.a),y=countFor(t.d)
+ // A third choice is warranted only if it can still change the order.
+ const askThird=firstDone&&(t.gap===0?x+y===1:x===0&&y>0)
+ if(askThird)core.push(newItem(t,k,2))
+ const done=core.every(q=>answers[q.id]!==null)
+ const left=countFor(t.a),right=countFor(t.d)
+ let change=0,reason=''
+ if(!done)reason='비교를 마치기 전이라 기본 순서를 유지해요.'
+ else if(left&&right)reason='상황에 따라 선택이 달라 기본 순서를 유지했어요.'
+ else if(t.gap===0&&Math.max(left,right)>=2){
+  change=left>right?1:-1
+  reason=`두 상황에서 ${names[change>0?t.a:t.d]} 쪽을 골라 동점이 풀렸어요.`
+ }else if(t.gap===1&&right===3){
+  change=-5
+  reason=`세 상황 모두 ${names[t.d]} 쪽을 골라 두 테마의 순서가 바뀌었어요.`
+ }else if(t.gap===1&&right===2){
+  change=-4
+  reason=`두 번은 ${names[t.d]} 쪽, 한 번은 판단 보류여서 공동 순위로 묶었어요.`
+ }else if(t.gap===1&&left>0)reason=`이미 앞섰던 ${names[t.a]} 쪽을 다시 골라 순서를 유지했어요.`
+ else reason='한쪽을 두 번 이상 고르지 않아 기본 순서를 유지했어요.'
+ return {...t,questions:core,done,reason,change,left,right}
+}
+function refineState(r){
+ const base=totals(r),list=closePairs(r,base)
+ const answers=r.refine?.a??Array(list.length*3).fill(null)
+ const results=list.map((t,k)=>decision(t,k,answers))
+ const questions=[0,1,2].flatMap(j=>results.flatMap(t=>t.questions[j]?[t.questions[j]]:[]))
+ const done=questions.filter(q=>answers[q.id]!==null).length
+ const closed=results.filter(t=>t.done).length
+ // Integer sort keys only. One full basic point is 8 units. Each pair
+ // conserves its sum, and the gap between unrelated raw scores >= 2 is safe.
+ const keys=base.map(n=>8*n)
+ for(const {a,d,change} of results){keys[a]+=change;keys[d]-=change}
+ return {base,keys,results,answers,questions,done,closed,all:done===questions.length,remaining:questions.length-done}
+}
+const orderedValues=r=>shortForm(r)?refineState(r).keys:totals(r)
+const shortTag=r=>{
+ const state=refineState(r)
+ return !state.done?'기본 순위':state.all?'최종 순위':`비교 중 · ${state.closed}/${state.results.length}쌍 반영`
+}
+function validateRefine(r,partial){
+ if(partial)return check(r.extra===undefined&&r.refine===undefined)
+ if(r.extra!==undefined)check(every(r.extra,reviewList(r).length,v=>v===null||int(v,4)))
+ if(r.refine===undefined)return check(r.extra!==undefined)
+ check(r.refine?.v===1&&every(r.refine.a,closePairs(r).length*3,v=>v===null||int(v,2)))
+}
+function finalizePrompt(){
+ const m=closePairs(run).length
+ pop('기본 102문항을 마쳤어요',`<p>${m?`동점이거나 1점 차이인 ${m}쌍을 골랐어요. 다른 상황에서도 같은 행동을 고르는지 ${2*m}~${3*m}문항으로 확인하고 순위에 반영해요.`:'순위를 더 구분할 만한 쌍이 없어 바로 기본 보고서를 볼 수 있어요.'}</p>
+ ${note(m?'동점은 두 번의 일관된 선택으로 갈려요. 1점 차이를 뒤집으려면 세 번 모두 같은 쪽을 골라야 해요. 답이 엇갈리면 기존 순서를 지켜요.':'모든 테마가 동점이거나 상위권에 가까운 점수 쌍이 없으면 추가 질문을 생략해요.')}
+ <p>다음 화면부터 기본 답변은 확정돼요. 추가 비교는 보고서에서 나중에 해도 돼요.</p>
+ ${actions(m?b('more102','추가 비교로 순위 정하기','primary','list'):'',b('finish','기본 보고서 보기',m?'outline':'primary','chart'),b('grid','기본 답변 검토','link'))}`)
+}
+let activeCheck=null
+function startReview(r){
+ if(!r||!shortForm(r))return
+ const state=refineState(r)
+ if(!state.questions.length)return report(r)
+ if(!r.refine){r.refine=emptyRefine(r);persist()}
+ const pos=state.questions.findIndex(q=>state.answers[q.id]===null)
+ activeCheck={r,pos:Math.max(0,pos)}
+ auto=true;reviewQuestion()
+}
+function reviewQuestion(){
+ const {r,pos}=activeCheck,c=r.c
+ const {questions,answers,done,results}=refineState(r),q=questions[pos],m=questions.length
+ const prompt=[q.left,q.right].map((t,j)=>`<div><b>${'AB'[j]}</b><strong>${newChoices[q.scene][t][c]}</strong></div>`).join('')
+ const picks=responseLabels.map((s,i)=>b('recentPick:'+i,s,'pick','','aria-pressed="'+(answers[q.id]===i)+'"')).join('')
+ const third=pos>=2*results.length
+ screen('review',`<div class="wrap narrow c${c}"><div class="row"><strong>${contexts[c]}</strong><small>기본 102문항 완료</small></div>
+ <progress max="${m}" value="${done}" aria-label="추가 비교 응답 수"></progress>
+ <section class="panel quiz"><div class="kicker">추가 비교 ${pos+1} · ${third?'한 번 더 확인':'최대 '+(3*results.length)+'문항'}</div>
+ <div aria-live="polite"><h1>${newScenes[q.scene][c]}<br>나에게 더 가까운 행동은?</h1><p>평소 선택을 떠올려 보세요. 비교를 마친 쌍부터 순위에 반영돼요.</p>
+ <div class="pair">${prompt}</div></div><div class="picks multi">${picks}</div>
+ <div class="row quizcontrols">${b('prevCheck','이전','outline','',pos?'':'disabled')}<label class="check"><input id="auto" type="checkbox" ${auto?'checked':''}>자동 넘김</label>${b('nextCheck',pos===m-1&&done===m?'결과 보기':'다음','primary','',answers[q.id]===null?'disabled':'')}</div>
+ </section><div class="row">${b('report:'+r.id,'여기까지 보고서 보기','link','chart')}<small>${saved?'이 브라우저에 저장됨':'저장 불가'}</small></div></div>`)
+}
+function reviewNext(){
+ if(mode!=='review')return
+ const t=activeCheck,{questions,answers}=refineState(t.r)
+ if(answers[questions[t.pos].id]===null)return
+ if(t.pos+1<questions.length)t.pos++
+ else{
+  t.pos=questions.findIndex(q=>answers[q.id]===null)
+  if(t.pos<0)return report(t.r)
+ }
+ reviewQuestion()
+}
+function reviewChoose(v){
+ if(mode!=='review'||busy||!int(v,2))return
+ const t=activeCheck,{questions}=refineState(t.r)
+ busy=true;t.r.refine.a[questions[t.pos].id]=v;persist()
+ document.querySelectorAll('.pick').forEach((x,i)=>x.setAttribute('aria-pressed',v===i))
+ setTimeout(()=>{busy=false;if(mode==='review'&&t===activeCheck&&!dlg.open){if(auto)reviewNext();else reviewQuestion()}},auto?190:15)
+}
+
 
 const shortForm=r=>r?.form==='S'
 const labelForm=r=>shortForm(r)?'102문항':'200문항 · '+r.form+'형'
@@ -307,9 +465,8 @@ const compatible=(r)=>db.solo.some(v=>v.c!==r.c&&shortForm(v)===shortForm(r))
 const bothReady=()=>db.solo.some(compatible)
 const legacyLink=c=>prior(c)?`<div class="oldLink">${b('legacy:'+c,`이전 검사 ${count(prior(c))}/200 이어하기`,'link','history')}</div>`:''
 const lastPick=c=>db.solo.find(r=>r.c===c&&shortForm(r))||db.solo.find(r=>r.c===c)
-const reviewScale=['A를 더 자주 했다','B를 더 자주 했다','둘 다 비슷하게 했다','둘 다 하지 않았다','기억이 안 나거나 기회가 없었다']
 
-// Only the 102 fixed comparisons contribute to scores. Do not change this
+// Legacy four-week evidence. Do not change this
 // selection order within form S: saved follow-up answers use these positions.
 function reviewList(r){
  const x=totals(r),rk=rank(x),options=[]
@@ -336,47 +493,6 @@ function reviewList(r){
  }
  return out
 }
-function finalizePrompt(){
- const m=reviewList(run).length
- pop('기본 102문항을 마쳤어요',`<p>${m?`한 번 더 살펴볼 선택이 ${m}쌍 있어요. 최근 4주에 더 자주 했던 행동을 알려 주시면 보고서에 함께 보여드려요. 추가 질문은 건너뛰어도 돼요.`:'추가로 비교할 쌍이 없어요. 바로 보고서를 볼 수 있어요.'}</p>
- ${note('34개 테마의 순위는 기본 102문항으로 정해져요. 답변 검토를 마치고 추가 질문이나 보고서로 넘어가면 기본 답변이 확정돼요.')}
- ${actions(m?b('more102',`추가 ${m}문항 답하기`,'primary','list'):'',b('finish','바로 보고서 보기',m?'outline':'primary','chart'),b('grid','기본 답변 검토','link'))}`)
-}
-let activeCheck=null
-function startReview(r){
- const list=reviewList(r)
- if(!list.length)return report(r)
- const pos=r.extra.indexOf(null)
- activeCheck={r,list,pos:pos<0?0:pos}
- auto=true
- reviewQuestion()
-}
-function reviewQuestion(){
- const {r,list,pos}=activeCheck,c=r.c,{a,d}=list[pos],m=list.length
- const prompt=[a,d].map((t,j)=>`<div><b>${'AB'[j]}</b><strong>${checkTexts[t][c]}</strong></div>`).join('')
- const picks=reviewScale.map((s,i)=>b('recentPick:'+i,s,'pick','','aria-pressed="'+(r.extra[pos]===i)+'"')).join('')
- const done=r.extra.filter(v=>v!==null).length
- screen('review',`<div class="wrap narrow c${c}"><div class="row"><strong>${contexts[c]}</strong><small>기본 102문항 완료</small></div>
- <progress max="${m}" value="${done}" aria-label="추가 문항 응답 수"></progress>
- <section class="panel quiz"><div class="kicker">추가 질문 ${pos+1} / ${m}</div>
- <div aria-live="polite"><h1>최근 4주 동안<br>어느 쪽을 더 자주 했나요?</h1><p>${c?'학교에서':'일상에서'} 실제로 한 행동을 떠올려 보세요. 순위는 바뀌지 않아요.</p>
- <div class="pair">${prompt}</div></div><div class="picks multi">${picks}</div>
- <div class="row quizcontrols">${b('prevCheck','이전','outline','',pos?'':'disabled')}<label class="check"><input id="auto" type="checkbox" ${auto?'checked':''}>자동 넘김</label>${b('nextCheck',pos===m-1?'보고서':'다음','primary','',r.extra[pos]===null?'disabled':'')}</div>
- </section><div class="row">${b('report:'+r.id,'여기까지 보고서 보기','link','chart')}<small>${saved?'이 브라우저에 저장됨':'저장 불가'}</small></div></div>`)
-}
-function reviewNext(){
- const t=activeCheck
- if(mode!=='review'||t.r.extra[t.pos]===null)return
- if(t.pos===t.list.length-1)return report(t.r)
- t.pos++;reviewQuestion()
-}
-function reviewChoose(v){
- if(mode!=='review'||busy)return
- const t=activeCheck
- busy=true;t.r.extra[t.pos]=v;persist()
- document.querySelectorAll('.pick').forEach((x,i)=>x.setAttribute('aria-pressed',v===i))
- setTimeout(()=>{busy=false;if(mode==='review'&&t===activeCheck&&!dlg.open){if(auto)reviewNext();else reviewQuestion()}},auto?190:15)
-}
 function reviewEvidence(r,x,list,i=null){
  return list.map(({a,d,why},k)=>{
   const v=r.extra[k]
@@ -385,15 +501,6 @@ function reviewEvidence(r,x,list,i=null){
   const phrase=v===2?'두 행동을 비슷하게 했어요.':v===3?'두 행동 모두 하지 않았어요.':v===4?'기억이 안 나거나 기회가 없었어요.':`최근에는 <b>${names[chosen]}</b> 쪽 행동을 더 자주 했어요.`
   return `<article class="evidence"><small>${why} · ${names[a]} ${x[a]}점 / ${names[d]} ${x[d]}점</small><div>${phrase}</div><p>${chosen===null?'':checkTexts[chosen][r.c]+'. '}${chosen!==null&&x[chosen]<x[other]?'평소 선택과 달랐다면 어떤 상황이 영향을 줬을까요?':''}</p><details><summary>두 행동 다시 보기</summary><p>${[a,d].map(t=>names[t]+' · '+checkTexts[t][r.c]).join('<br>')}</p></details></article>`
  }).join('')
-}
-function reviewSummary(r,x){
- const list=reviewList(r),m=list.length
- if(!m)return ''
- const done=r.extra.filter(v=>v!==null).length
- return `<section class="panel evidencePanel"><div class="row"><h2>최근 4주의 내 모습</h2><small>${done} / ${m} 응답</small></div>
- <p>${done?'기본 점수가 비슷하거나 답이 엇갈린 두 행동을 최근 경험과 나란히 봤어요.':'점수가 비슷하거나 답이 엇갈린 부분만 골랐어요. 지금 답하거나 나중에 돌아와도 돼요.'} 추가 답변은 순위에 합산하지 않아요.</p>
- ${reviewEvidence(r,x,list)}
- ${actions(b('review:'+r.id,done===m?'추가 답변 다시 보기':done?'추가 '+(m-done)+'문항 이어하기':'추가 '+m+'문항 답하기',done===m?'outline':'primary','list'))}</section>`
 }
 // Explore the smallest step on the response scale, accounting for both
 // options of the changed question. These are not confidence intervals.
@@ -411,40 +518,82 @@ function rankSpan(r,x){
 function again(r,x){
  const other=db.solo.filter(v=>shortForm(v)&&v.c===r.c&&v.id!==r.id&&v.end<=r.end)
  if(!other.length)return ''
- const prev=other[0],y=totals(prev),rx=rank(x),ry=rank(y)
+ const prev=other[0],y=orderedValues(prev),rx=rank(x),ry=rank(y)
  const shared=order(x).filter(i=>rx[i]<=5&&ry[i]<=5),coef=rho(x,y)
  return `<section class="panel"><h2>지난번과 비교하면</h2>
- <p>${stamp(prev.end)}에 마친 같은 장면의 102문항과 비교했어요.</p>
+ <p>${stamp(prev.end)}에 마친 같은 장면과 비교했어요. 지난번은 ${shortTag(prev)}, 이번은 ${shortTag(r)} 기준이에요. 추가 비교가 다르면 순서도 달라질 수 있어요.</p>
  ${coef===null?note('모든 테마가 동점인 기록이 있어 순위 비교를 생략했어요.'):`<h3>${shared.length?shared.map(i=>names[i]).join(' · '):'두 번 모두 5위 안에 든 테마가 없어요.'}</h3><p>${shared.length?'공동 순위를 포함해 두 번 모두 5위 안에 든 테마예요. ':''}전체 순위의 스피어만 상관은 ${fmt(coef)}예요. 1에 가까울수록 이번과 지난번의 순서가 비슷해요. 개인의 두 기록만으로 검사 신뢰도를 판단할 수는 없어요.</p>
  <details><summary>지난번과 이번 순위 34개 보기</summary><div class="cmp headerrow"><span>테마</span><span>지난번</span><span>이번</span></div>${order(x).map(i=>`<div class="cmp"><b>${names[i]}</b><span>${tick(y,i)}</span><span>${tick(x,i)}</span></div>`).join('')}</details>`}
  </section>`
 }
+
+function previousEvidence(r,x){
+ if(!r.extra?.some(v=>v!==null))return ''
+ return `<details class="panel"><summary>이전 버전에서 답한 최근 4주 경험</summary><p>순위에 반영하지 않는다고 안내했던 이전 답변이에요. 당시 기록을 그대로 보관했어요.</p>${reviewEvidence(r,x,reviewList(r))}</details>`
+}
+function voteSummary(r,state,forTheme=null){
+ const {results,answers,base,keys}=state
+ return results.map(t=>{
+  const {a,d,questions}=t
+  if(forTheme!==null&&a!==forTheme&&d!==forTheme)return ''
+  const seen=questions.filter(q=>answers[q.id]!==null)
+  if(!seen.length)return ''
+  const line=i=>`<div class="shift"><b>${names[i]}</b><span>${tick(base,i)}</span><span>→</span><strong>${tick(keys,i)}</strong></div>`
+  const detail=seen.map(q=>{
+   const who=answers[q.id]===2?'판단 보류':names[answers[q.id]===0?q.left:q.right]
+   return `<div class="vote"><b>${newScenes[q.scene][r.c]}</b><p>${[q.left,q.right].map((id,j)=>`${'AB'[j]} · ${newChoices[q.scene][id][r.c]}`).join('<br>')}</p><strong>내 선택 · ${who}</strong></div>`
+  }).join('')
+  return `<article class="evidence"><small>기본 ${t.gap?'1점 차이':'동점'} · ${t.done?'비교 완료':'비교 중'}</small>${line(a)}${line(d)}<p>${t.reason}</p><details><summary>상황별 선택 ${seen.length}개 보기</summary>${detail}</details></article>`
+ }).join('')
+}
+function decisionSummary(r,state){
+ const {done,closed,results,all}=state
+ const m=results.length
+ if(!done)return ''
+ return `<section class="panel evidencePanel"><div class="row"><h2>추가 비교가 순위에 미친 영향</h2><small>${done}문항 응답 · ${closed}/${m}쌍 완료</small></div>
+ <p>화살표 왼쪽은 기본 순위, 오른쪽은 ${all?'최종':'지금까지의'} 순위예요. 다른 테마의 동점이 풀리면 직접 비교하지 않은 테마도 표시 순위가 달라질 수 있어요.</p>
+ ${voteSummary(r,state)}
+ ${actions(b('review:'+r.id,all?'추가 답변 검토':'추가 비교 이어하기','outline','list'),b('method','순위 결정 기준','link','info'))}</section>`
+}
+function personalList(r,state){
+ const {keys,base,closed}=state
+ const all=state.all
+ return order(keys).map((i,n)=>(closed&&n===17?`<div class="cols reranked secondCols"><span>${all?'최종 순위':'현재 순위'}</span><i></i><b>테마</b><span>기본 순위</span><span>기본 점수</span></div>`:'')+b('explain:'+i,`<small>${flat(base)?'동점':tick(keys,i)}</small><i></i><strong>${names[i]}</strong>${closed?`<span class="baseRank">${tick(base,i)}</span>`:`<div class="track ${palette(i)}"><span style="width:${100*base[i]/24}%"></span></div>`}<span>${base[i]}점</span>`,'resultrow '+palette(i)+(closed?' reranked':''))).join('')
+}
 function shortReport(r){
- const x=totals(r),ids=order(x),rk=rank(x),c=r.c,uniform=flat(x),hi=uniform?[]:ids.filter(i=>rk[i]<=5)
- const spans=rankSpan(r,x),held=hi.filter(i=>spans[i].hi<=5)
- rpt={r,x,spans};openReport=false
- const rows=ids.map(i=>b('explain:'+i,`<small>${uniform?'동점':tick(x,i)}</small><i></i><strong>${names[i]}</strong><div class="track ${palette(i)}"><span style="width:${100*x[i]/24}%"></span></div><span>${x[i]}점</span>`,'resultrow '+palette(i))).join('')
- const lead=uniform?'34개 테마의 점수가 모두 같아 순서를 구분하기 어려워요.':hi.map(i=>`<span>${names[i]}</span>`).join(' ')
- const close=hi.length&&!held.length?'답 하나를 한 칸만 바꿔도 상위권에 드는 테마가 달라질 수 있어요.':held.length?`<b>${held.map(i=>names[i]).join(' · ')}</b> 테마는 어느 답 하나를 한 칸 바꿔 봐도 5위 안에 남아요.`:''
- screen('report',`<div class="wrap c${c}"><div class="pagehead"><div><div class="kicker">${stamp(r.end)} · 기본 102문항</div><h1>${contexts[c]}의 강점 보고서</h1></div>${actions(b('home','탐색 홈','outline'),b('print','인쇄 / PDF','primary','print'))}</div>
- <section class="panel topline"><div class="kicker">${uniform?'이번 응답':'내가 자주 고른 행동 · 공동 순위 포함 5위까지'}</div><h2>${lead}</h2>
- <p>${uniform?'같은 위치의 답만 골라도 이렇게 나올 수 있어요.':close}</p><p>이번 선택에서 드러난 상대적 선호예요. 낮은 순위로 약점을 단정할 수 없어요. 이 검사의 신뢰도와 타당도는 아직 검증되지 않았어요.</p></section>
- ${r.extra.length?actions(b('toRanks','34개 순위','outline','chart'),r.extra.some(v=>v!==null)?b('toRecent','최근 행동','outline','history'):'',r.extra.includes(null)?b('quickReview:'+r.id,r.extra.every(v=>v===null)?'추가 '+r.extra.length+'문항 답하기':'추가 질문 이어하기','primary','list'):''):''}
- <div class="panel rankPanel"><div class="row"><h2>34개 테마</h2><small>각 24점 만점</small></div><p>한 줄을 누르면 여섯 번의 선택과 답 하나에 따라 순위가 얼마나 달라지는지 볼 수 있어요.</p>
+ const state=refineState(r),{base,keys,closed,results,done,all}=state
+ const ids=order(keys),rk=rank(keys),c=r.c,uniform=flat(base),hi=uniform?[]:ids.filter(i=>rk[i]<=5)
+ const spans=rankSpan(r,base),m=results.length
+ rpt={r,x:base,spans,state};openReport=false
+ const lead=uniform?'모든 테마의 기본 점수가 같아요.':hi.map(i=>`<span>${names[i]}</span>`).join(' ')
+ const first=rank(base),changed=ids.filter(i=>first[i]!==rk[i])
+ const flipped=results.filter(t=>t.change===-5).length,broken=results.filter(t=>t.gap===0&&t.change).length,tied=results.filter(t=>t.change===-4).length
+ const examples=[broken?`동점이 풀린 쌍 ${broken}개`:'',flipped?`순서가 뒤집힌 쌍 ${flipped}개`:'',tied?`새로 동점이 된 쌍 ${tied}개`:''].filter(Boolean)
+ const summary=uniform?'순위를 구분하기 어려워 추가 비교를 생략했어요.':!m?'상위권에서 더 비교할 동점이나 1점 차이가 없어요.':!done?`가까운 ${m}쌍을 ${2*m}~${3*m}문항으로 직접 비교하면 순위가 달라질 수 있어요.`:!closed?'아직 마친 쌍이 없어 기본 순위를 보여 드려요.':examples.length?examples.join(' · '):'비교를 마친 쌍의 순서는 모두 그대로예요.'
+ const reviewLabel=all?'추가 답변 검토':done?'추가 비교 이어하기':'추가 비교로 순위 정하기'
+ screen('report',`<div class="wrap c${c}"><div class="pagehead"><div><div class="kicker">${stamp(r.end)} · 기본 102문항${done?' + 추가 '+done+'문항':''}</div><h1>${contexts[c]}의 강점 보고서</h1></div>${actions(b('home','탐색 홈','outline'),b('print','인쇄 / PDF','primary','print'))}</div>
+ <section class="panel topline"><div class="kicker">${shortTag(r)}${uniform?'':' · 공동 순위 포함 5위까지'}</div><h2>${lead}</h2>
+ <p>${summary}</p>
+ ${done&&changed.length?`<div class="moves">${changed.slice(0,3).map(i=>`<span>${names[i]} ${first[i]}위 → ${rk[i]}위</span>`).join('')}</div>`:''}
+ <p>이번 상황에서 고른 행동을 바탕으로 한 결과예요. 낮은 순위가 약점이라는 뜻은 아니에요. 신뢰도와 타당도는 아직 검증되지 않았어요.</p></section>
+ ${m?actions(!all?b('quickReview:'+r.id,reviewLabel,'primary','list'):'',b('toRanks','34개 순위','outline','chart'),done?b('toRecent','변화 근거','outline','history'):''):''}
+ <div class="panel rankPanel"><div class="row"><h2>34개 테마</h2><small>기본 점수 24점 만점</small></div>
+ <p>${closed?'추가 비교로 순서만 조정했어요. 기본 102문항의 점수는 그대로예요. ':''}테마를 누르면 순위를 정한 답변을 볼 수 있어요.</p>
  <div class="ribbon">${ids.map(i=>`<i class="${palette(i)}"></i>`).join('')}</div>
- <div class="legend">${domainNames.map((v,d)=>`<span class="d${d}"><i></i>${v}</span>`).join('')}</div><div class="ranks">${rows}</div></div>
- ${reviewSummary(r,x)}
- ${hi.length?`<section class="panel"><h2>${c?'학교에서':'일상에서'} 한 번 해 볼 일</h2><p>공동 순위를 포함해 5위까지 모두 담았어요. 마음에 드는 한 가지를 골라 보세요.</p>${hi.map(i=>`<section class="advice ${palette(i)}"><div class="kicker">${tick(x,i)} · ${names[i]}</div><h3>${meaning[i]}</h3><p>${tips[i][c]}</p><small>답 하나를 한 칸 바꿔 본 결과 · ${spans[i].text}</small></section>`).join('')}</section>`:''}
- ${again(r,x)}
+ <div class="legend">${domainNames.map((v,d)=>`<span class="d${d}"><i></i>${v}</span>`).join('')}</div>
+ <div class="ranks">${closed?`<div class="cols reranked"><span>${all?'최종 순위':'현재 순위'}</span><i></i><b>테마</b><span>기본 순위</span><span>기본 점수</span></div>`:''}${personalList(r,state)}</div></div>
+ ${decisionSummary(r,state)}
+ ${hi.length?`<section class="panel"><h2>${c?'학교에서':'일상에서'} 한 번 해 볼 일</h2><p>공동 순위를 포함해 5위까지 모두 담았어요. 마음에 드는 한 가지를 골라 보세요.</p>${hi.map(i=>`<section class="advice ${palette(i)}"><div class="kicker">${tick(keys,i)} · ${names[i]}</div><h3>${meaning[i]}</h3><p>${tips[i][c]}</p></section>`).join('')}</section>`:''}
+ ${again(r,keys)}${previousEvidence(r,base)}
  ${actions(compatible(r)?b('compare:'+r.id,'두 장면 비교하기','primary','compare'):b('intro:'+(1-c),contexts[1-c]+'도 살펴보기','primary','book'),b('solo:'+c,current(c)?'이어서 답하기':'같은 장면 다시 하기','outline','history'))}
  </div>${footer()}`)
 }
 function shortExplain(i){
- const {r,x,spans}=rpt,c=r.c
+ const {r,x,spans,state}=rpt,c=r.c
  const rows=pairs.S.flatMap(({l,r:j},n)=>[l,j].includes(i)?[{n,p:l===i?4-r.a[n]:r.a[n],other:l===i?j:l}]:[]).sort((a,b)=>b.p-a.p)
- pop(`${names[i]} · ${flat(x)?'동점':tick(x,i)} · ${x[i]}점`, `<p>${meaning[i]}</p><p>${tips[i][c]}</p>
- ${note(`<b>답 하나를 한 칸 바꾸면 · ${spans[i].text}</b><br>102개 답 중 하나만 옆 칸으로 옮겨 매번 순위를 다시 계산했어요. 원래 순위도 포함한 범위예요. 통계적 신뢰구간은 아니에요.`)}
- ${reviewEvidence(r,x,reviewList(r),i)}
+ pop(`${names[i]} · ${flat(x)?'동점':tick(state.keys,i)}`,`<p>${meaning[i]}</p><p>${tips[i][c]}</p><b>기본 ${tick(x,i)} · ${x[i]}점${state.closed?' → '+(state.all?'최종 ':'현재 ')+tick(state.keys,i):''}</b>
+ ${voteSummary(r,state,i)}
+ ${note(`<b>기본 답 하나를 한 칸 바꾸면 · ${spans[i].text}</b><br>추가 비교 전 기본 102문항의 답 하나를 한 칸씩 움직였을 때의 순위 범위예요. 원래 순위도 포함하며 통계적 신뢰구간은 아니에요.`)}
  <h3>내가 답한 여섯 문항</h3>${rows.map(({n,p,other})=>`<section class="advice"><strong>${n+1}번 · ${situation(r,n)}</strong><p>${items(c,r.form,n).map((t,k)=>`${'AB'[k]} · ${t}`).join('<br>')}</p><b>${letters[r.a[n]]} · ${names[i]} ${p}점 / ${names[other]} ${4-p}점</b></section>`).join('')}`,true)
 }
 
@@ -486,7 +635,7 @@ function intro(c){
  <div class="row"><h1>${contexts[c]}</h1>${b('copy:'+c,'링크 공유','outline','globe')}</div>
  <p>${introCopy[c]}</p>
  ${r?actions(b('report:'+r.id,shortForm(r)?'최근 보고서':'이전 200문항 보고서','outline','chart'),compatible(r)?b('compare:'+r.id,'두 장면 비교','outline','compare'):''):''}
- <section class="choiceblock"><h2>기본 102문항 · 34개 테마</h2><p>평소 내 모습에 더 가까운 행동을 골라 보세요. 102문항 뒤에는 바로 보고서를 보거나, 선택이 엇갈리는 부분만 최대 12번 더 살펴볼 수 있어요.</p>
+ <section class="choiceblock"><h2>기본 102문항 · 34개 테마</h2><p>평소 내 모습에 더 가까운 행동을 골라 보세요. 102문항 뒤에는 바로 보고서를 보거나, 점수가 가까운 두 행동을 다시 비교해 순위를 정할 수 있어요. 추가 비교는 최대 12문항이에요.</p>
  ${d?`<progress max="102" value="${count(d)}"></progress>`:''}${actions(b('solo:'+c,d?`${count(d)} / 102 이어하기`:'102문항 시작','primary','list'),b('method','설계와 한계','link','info'))}${legacyLink(c)}</section>
  ${note('이 브라우저에서 자동 저장돼요. 독립적으로 만든 자기 탐색 도구이며 신뢰도와 타당도는 아직 검증되지 않았어요.')}
  </div></article>${actions(b('mainmenu','처음으로','link'),b('intro:'+(1-c),contexts[1-c]+' 살펴보기','link'))}</div>${footer()}`)
@@ -501,14 +650,14 @@ function home(){
   ${legacyLink(c)}</div></article>`
  }).join('')
  const both=bothReady()
- screen('home',`<div class="wrap personal"><div class="welcome"><h1>오늘은 어떤 나를 만나 볼까요?</h1><p>하나만 골라도 34개 테마의 순위를 볼 수 있어요.<br>기본 102문항을 마치면 애매한 부분만 최대 12문항 더 확인할 수 있어요.</p></div><div class="scenes">${cards}</div>
+ screen('home',`<div class="wrap personal"><div class="welcome"><h1>오늘은 어떤 나를 만나 볼까요?</h1><p>하나만 골라도 34개 테마의 순위를 볼 수 있어요.<br>기본 102문항 뒤에 점수가 가까운 테마만 최대 12문항 더 비교해 순위에 반영해요.</p></div><div class="scenes">${cards}</div>
  <div class="footbar"><div>${ic('compare')}<span>${both?'두 보고서가 준비됐어요.':'두 장면을 모두 마치면 나란히 비교할 수 있어요.'}</span></div>${both?b('compare','두 장면 비교하기','outline'):b('example','비교 보고서 예시','outline','file')}</div>
  <p class="foottext">${privacyHint()}</p><div class="sharebar">${b('copy:-1','두 검사 링크 공유','link','globe')}${b('intro:0','일상만 보기','link')}${b('intro:1','교사만 보기','link')}</div></div>${footer()}`)
 }
 function history(){
  pop('내 탐색 기록',`<p>이 브라우저에 저장한 기록이에요. 다른 기기로 옮길 때만 파일을 이용하세요. 같은 문항 수로 마친 두 장면끼리 비교할 수 있어요.</p>
  ${db.drafts.map(r=>`<div class="record"><b>${contexts[r.c]} · ${count(r)}/${r.a.length}</b>${b((shortForm(r)?'solo:':'legacy:')+r.c,'이어하기','outline')}</div>`).join('')}
- ${db.solo.map(r=>`<div class="record"><div><b>${contexts[r.c]} · ${labelForm(r)}</b><small>${stamp(r.end)}${shortForm(r)&&r.extra.length?' · 추가 '+r.extra.filter(v=>v!==null).length+'/'+r.extra.length:''}</small></div>${b('report:'+r.id,'보고서','outline')}</div>`).join('')||'<p class="note">아직 완료한 탐색이 없어요.</p>'}
+ ${db.solo.map(r=>`<div class="record"><div><b>${contexts[r.c]} · ${labelForm(r)}</b><small>${stamp(r.end)}${shortForm(r)?' · '+shortTag(r):''}</small></div>${b('report:'+r.id,'보고서','outline')}</div>`).join('')||'<p class="note">아직 완료한 탐색이 없어요.</p>'}
  ${actions(bothReady()?b('compare','두 장면 비교','primary'):'',b('soloExport','내 기록 저장','outline','down'),b('soloImport','파일 열기','outline','file'))}`)
 }
 function personalMethod(){
@@ -517,8 +666,12 @@ function personalMethod(){
  ${note('직접 만든 비공식 자기 탐색 도구입니다. 갤럽의 공식 문항이나 채점법을 사용하지 않아요. 이 문항과 순위의 신뢰도·타당도는 아직 검증되지 않았습니다.')}
  <h3>기본 102문항은 어떻게 골랐나요?</h3><p>한 문항에서 두 테마를 비교해요. 34개 테마가 각각 여섯 번, 서로 다른 상황과 상대를 만납니다. A와 B에 세 번씩 나오고 비교 상대에는 네 영역이 모두 들어가요. 일상과 교사는 비교할 테마 순서를 맞추고 행동 예시를 따로 썼어요.</p>
  <h3>점수와 공동 순위</h3><p>A를 훨씬 더 고르면 4점과 0점, 조금 더 고르면 3점과 1점, 비슷하면 2점씩 받아요. B를 고르면 반대로 나눠요. 테마별 24점 만점, 전체 합계는 항상 408점이에요. 동점은 같은 순위로 묶어 가나다순으로 보여 줍니다. 다른 사람과 점수를 비교하거나 능력을 판단하는 데 쓰지 마세요.</p>
- <h3>어떤 경우에 다시 묻나요?</h3><p>적어도 한쪽이 공동 10위 이내인 쌍 중 ① 합계가 같거나 1점 차이인 경우, ② 직접 비교할 때 ‘훨씬 더’로 고른 쪽의 합계가 오히려 더 낮은 경우를 살펴요. 5위 안에 든 테마와 동점을 우선하고 같은 테마는 한 번만 물어요. 최대 12문항이며 모두 동점이면 추가 질문을 생략해요. 이 기준은 탐색을 돕기 위해 정한 규칙으로, 통계적으로 검증된 기준은 아니에요.</p>
- <p>추가 질문은 최근 4주의 행동에 관한 자기보고예요. 테마마다 추가 질문을 받는 기회가 달라서 기본 점수에는 더하지 않아요. 보고서에 따로 보여 드리며 언제든 이어서 답할 수 있어요.</p>
+ <h3>추가 질문으로 순위를 어떻게 정하나요?</h3>
+ <p>한쪽이 기본 공동 10위 안에 있고 점수 차이가 0~1점인 쌍을 고릅니다. 순위가 높은 쪽부터 동점, 직접 비교에서 우열이 작았던 쌍을 우선해요. 테마가 겹치지 않게 최대 네 쌍을 골라요. 모두 동점이면 구분할 근거가 부족해 추가 비교를 건너뜁니다.</p>
+ <p>한 쌍을 두 상황에서 A와 B의 위치를 바꿔 물어요. 한 번 더 물어 순서가 달라질 수 있을 때만 세 번째로 묻습니다. 각 쌍의 비교를 마치기 전까지는 그 쌍의 기본 순서를 유지해요.</p>
+ <ul><li>동점에서 같은 쪽을 두 번 고르고 반대 선택이 없으면 그쪽이 앞서요.</li><li>1점 뒤진 쪽을 두 번 고르고 한 번 보류하면 공동 순위, 세 번 모두 고르면 순서가 바뀌어요.</li><li>양쪽을 번갈아 고르거나 한쪽을 고른 횟수가 부족하면 원래 순서를 유지해요.</li></ul>
+ <details><summary>전체 34개 순위를 계산하는 방법</summary><p>질문을 더 받은 테마의 기본 점수는 그대로 둬요. 정렬할 때만 기본 점수 1점을 8칸으로 나눠 계산해요. 동점이 풀린 두 테마는 1칸씩 반대 방향으로, 1점 차이가 동점이 될 때는 4칸씩, 역전될 때는 5칸씩 서로를 향해 움직여요. 같은 위치는 공동 순위예요. 기본 2점 이상 차이는 뒤집히지 않아요. 동점이 풀리면 다른 테마의 표시 순위가 달라질 수 있어요.</p></details>
+ <p>이 기준은 이번 앱에서 정한 탐색용 규칙이에요. 추가 비교로 심리검사의 정확도가 높아지는지는 검증되지 않았어요. 이전 버전에서 답한 최근 4주 경험은 그대로 보관하며 새 순위 계산에 쓰지 않아요.</p>
  <h3>결과를 읽을 때</h3><p>한 문항에서 답을 한 칸 움직이면 두 테마의 점수가 1점씩 바뀌어요. 가능한 경우를 하나씩 계산해 각 테마의 순위 변화 폭을 표시해요. 이 범위는 신뢰구간이 아니에요. 일상과 교실은 행동할 기회와 질문이 달라 순위가 다르게 나올 수 있어요.</p>
  <p>같은 장면을 다시 하면 이전 102문항 기록과 겹치는 상위 테마와 전체 순위 상관을 볼 수 있어요. 이전 200문항과 분석 도구는 별도 방식이라 102문항 점수와 섞지 않아요.</p>
  <h3>기록이 남는 곳</h3><p>답과 결과는 현재 브라우저에만 저장되며 자동 전송되지 않아요. 기기를 공유하면 다른 사람이 볼 수 있고 사이트 데이터가 지워지면 사라져요. 내보낸 기록 파일은 암호화되지 않습니다.</p>
@@ -607,7 +760,7 @@ function grid(){
 function finish(more=false){
  if(!run||count(run)!==run.a.length)return
  timer();run.end=Date.now();const r=run
- if(shortForm(r))r.extra=Array(reviewList(r).length).fill(null)
+ if(shortForm(r))r.refine=emptyRefine(r)
  if(guest){validate(invite,r);db.records.push(r)}else db.solo.unshift(r)
  db.drafts=db.drafts.filter(x=>x!==r);run=null;persist()
  guest?participate():more&&shortForm(r)?startReview(r):report(r)
@@ -668,14 +821,14 @@ function compare(example=false,source){
 function renderCompare(){
  const {base}=inspecting
  const [u,v]=base.map((a,i)=>a[+$('#compare'+i).value])
- const x=totals(u),y=totals(v),rx=rank(x),ry=rank(y)
+ const x=orderedValues(u),y=orderedValues(v),rx=rank(x),ry=rank(y)
  const common=flat(x)||flat(y)?[]:order(x).filter(i=>rx[i]<=5&&ry[i]<=5)
  const side=(a,d)=>flat(x)||flat(y)?'모두 동점인 기록이 있어요':indexes.filter(i=>a[i]<d[i]).sort((i,j)=>(d[j]-a[j])-(d[i]-a[i])).slice(0,3).map(i=>names[i]).join(' · ')||'뚜렷한 차이 없음'
  const list=indexes.slice().sort((a,b)=>Math.min(rx[a],ry[a])-Math.min(rx[b],ry[b])||x[b]+y[b]-x[a]-y[a])
- $('#comparison').innerHTML=`<div class="panel"><h2>두 장면 모두 상위 5위 안에 든 테마</h2><h3 class="bigtext">${common.length?common.map(i=>names[i]).join(' · '):flat(x)||flat(y)?'한쪽 이상이 모두 동점이에요.':'겹치는 테마가 없어요.'}</h3>
+ $('#comparison').innerHTML=`<div class="panel"><h2>두 장면 모두 상위 5위 안에 든 테마</h2>${shortForm(u)?"<p>일상은 "+shortTag(u)+", 교실은 "+shortTag(v)+" 기준이에요. 각 기록에서 마친 비교를 반영했어요.</p>":""}<h3 class="bigtext">${common.length?common.map(i=>names[i]).join(' · '):flat(x)||flat(y)?'한쪽 이상이 모두 동점이에요.':'겹치는 테마가 없어요.'}</h3>
  <div class="two">${[side(rx,ry),side(ry,rx)].map((s,i)=>`<p><b>${i?'교실':'일상'}에서 더 높은 순위</b><br>${s}</p>`).join('')}</div></div>
  ${note(`순위 차이가 큰 테마를 방향별로 최대 세 개씩 표시해요. ${u.form!==v.form?'검사형이 달라 비교 상대도 달라요. ':''}장면마다 질문과 기회가 다르므로 수치 차이가 실제 능력 변화라는 뜻은 아닙니다.`)}
- <section class="reflections"><h3>같은 나인데, 어느 장면에서 달라졌을까요?</h3><p>최근 이 행동을 해 볼 기회가 어느 쪽에서 더 많았나요? 반대쪽에서 그 대신 택한 행동은 무엇이었나요?</p></section><div class="panel"><h2>장면별 순위와 행동</h2><p>각 테마를 펼치면 장면마다 가장 높은 점수를 준 행동 한 가지를 볼 수 있어요.</p><div class="cmp headerrow"><span>테마</span><span>일상</span><span>교실</span></div>${list.map(i=>`<details><summary class="cmp"><b>${names[i]}</b><span>${tick(x,i)} · ${x[i]}점</span><span>${tick(y,i)} · ${y[i]}점</span></summary><div class="two">${[u,v].map(r=>{const e=pairs[r.form].slice(0,170).flatMap(({s,l,r:j},n)=>[l,j].includes(i)?[{s,p:l===i?4-r.a[n]:r.a[n],n}]:[]).sort((a,b)=>b.p-a.p)[0];return `<p><b>${contexts[r.c]} · ${e.n+1}번 · ${e.p}점</b><br>${situation(r,e.n)} ${items(r.c,r.form,e.n)[pairs[r.form][e.n].l===i?0:1]}<br><br>${tips[i][r.c]}</p>`}).join('')}</div></details>`).join('')}</div>`
+ <section class="reflections"><h3>같은 나인데, 어느 장면에서 달라졌을까요?</h3><p>최근 이 행동을 해 볼 기회가 어느 쪽에서 더 많았나요? 반대쪽에서 그 대신 택한 행동은 무엇이었나요?</p></section><div class="panel"><h2>장면별 순위와 행동</h2><p>각 테마를 펼치면 장면마다 가장 높은 점수를 준 행동 한 가지를 볼 수 있어요.</p><div class="cmp headerrow"><span>테마</span><span>일상</span><span>교실</span></div>${list.map(i=>`<details><summary class="cmp"><b>${names[i]}</b><span>${tick(x,i)}${shortForm(u)?"":" · "+x[i]+"점"}</span><span>${tick(y,i)}${shortForm(v)?"":" · "+y[i]+"점"}</span></summary><div class="two">${[u,v].map(r=>{const e=pairs[r.form].slice(0,170).flatMap(({s,l,r:j},n)=>[l,j].includes(i)?[{s,p:l===i?4-r.a[n]:r.a[n],n}]:[]).sort((a,b)=>b.p-a.p)[0];return `<p><b>${contexts[r.c]} · ${e.n+1}번 · ${e.p}점</b><br>${situation(r,e.n)} ${items(r.c,r.form,e.n)[pairs[r.form][e.n].l===i?0:1]}<br><br>${tips[i][r.c]}</p>`}).join('')}</div></details>`).join('')}</div>`
 }
 function fakeRecords(){
  const rand=randomizer(9183)
@@ -762,7 +915,7 @@ function merge(old,rows){
 function soloValid(r,partial){
  const n=shortForm(r)?102:200
  check(r&&idok(r.id)&&r.kind==='self'&&r.w===1&&['A','S'].includes(r.form)&&int(r.c,1)&&r.consent===false&&int(r.end,9000000000000)&&int(r.start,r.end)&&every(r.a,n,v=>partial&&v===null||int(v,4))&&every(r.ms,n,m=>int(m,9000000000000)))
- if(shortForm(r))check(partial?r.extra===undefined:every(r.extra,reviewList(r).length,v=>v===null||int(v,4)))
+ if(shortForm(r))validateRefine(r,partial)
 }
 async function loadJSON(kind,files){
  let errors=[],added=0,dups=0
